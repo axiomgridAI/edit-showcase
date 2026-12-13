@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raghavendra V | Video Editing &amp; Motion Portfolio</title>
+  <style>
+    :root {
+      --bg: #08090a;
+      --surface: #0f1011;
+      --surface-2: #15171a;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(250, 204, 21, 0.35);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #facc15;
+      --green: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 18% 0%, rgba(250, 204, 21, 0.07), transparent 42%), var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 72px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 40px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #08090a; font-weight: 700; font-size: 0.9rem;
+      padding: 9px 18px; border-radius: 8px; text-decoration: none;
+    }
+    .hero { margin-bottom: 42px; }
+    .eyebrow {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--accent); font-weight: 700; margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 640px; font-size: 1rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px; margin-top: 28px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card.featured { border-color: var(--border-hi); }
+    .video-box {
+      position: relative; background: #000; aspect-ratio: 9 / 16; max-height: 540px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
+    .meta { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; }
+    .card h2 { font-size: 1.18rem; letter-spacing: -0.015em; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+    .tag {
+      font-size: 0.76rem; color: #e5e7eb; background: var(--surface-2);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
+    }
+    footer {
+      margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+      color: var(--muted); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span> Raghavendra V — Short-Form &amp; Motion Edits</div>
+      <a class="cta-btn" href="mailto:axiomgrid.ai@gmail.com?subject=Short-Form%20Editing%20Inquiry">Contact</a>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Selected Retention &amp; Motion Cuts</div>
+      <h1>Clean pacing. Word-synced captions. Zero clutter.</h1>
+      <p class="lead">
+        Custom short-form Reels, YouTube Shorts, and TikTok edits combining live-action B-roll, synchronized kinetic captions, data callouts, and normalized SFX sound design.
+      </p>
+    </section>
+
+    <div class="grid">
+      <article class="card featured" id="realestate-70-rule">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="assets/re_thumb.jpg">
+            <source src="assets/realestate_70_rule.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="meta">0:30 &bull; Real Estate Spec Edit</div>
+          <h2>The 70% ARV Rule Breakdown</h2>
+          <p>Step-by-step property math overlay revealed in sync with spoken phrases, word-by-word highlighted captions, sidechain-ducked audio bed, and subtle SFX cues.</p>
+          <div class="tags">
+            <span class="tag">Word-Synced Captions</span>
+            <span class="tag">Progressive Deal Math</span>
+            <span class="tag">Music Ducking</span>
+            <span class="tag">Audio Normalized (-14 LUFS)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="editorial-hud">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="assets/flagship_thumb.jpg">
+            <source src="assets/flagship_hud.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="meta">0:29 &bull; Documentary &amp; Data Cut</div>
+          <h2>Telemetry &amp; Motion Explainer</h2>
+          <p>Multi-beat explanatory cut combining archival/stock visuals, animated KPI counters, chapter progress tracking, and crisp sound-designed transitions.</p>
+          <div class="tags">
+            <span class="tag">Motion Graphics</span>
+            <span class="tag">Animated Counters</span>
+            <span class="tag">SFX Sound Design</span>
+            <span class="tag">Color Grading</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer>
+      <div>Ready to test on your raw clip? Send footage/script + target length + a reference.</div>
+      <div><strong>axiomgrid.ai@gmail.com</strong> &bull; <a style="color:#facc15;text-decoration:none" href="https://github.com/axiomgridAI/lendloop" target="_blank" rel="noreferrer">GitHub Portfolio</a></div>
+    </footer>
+  </div>
+</body>
+</html>
