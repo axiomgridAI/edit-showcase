@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raghavendra V | Video Editing &amp; Motion Portfolio</title>
+  <title>Raghavendra V | Real Estate &amp; Short-Form Video Portfolio</title>
   <style>
     :root {
       --bg: #08090a;
@@ -24,7 +24,7 @@
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 36px 20px 72px; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 72px; }
     header {
       display: flex; justify-content: space-between; align-items: center;
       padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 40px;
@@ -36,26 +36,32 @@
       background: var(--accent); color: #08090a; font-weight: 700; font-size: 0.9rem;
       padding: 9px 18px; border-radius: 8px; text-decoration: none;
     }
-    .hero { margin-bottom: 42px; }
+    .hero { margin-bottom: 36px; }
     .eyebrow {
       font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em;
       color: var(--accent); font-weight: 700; margin-bottom: 10px;
     }
-    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 12px; }
-    .lead { color: var(--muted); max-width: 640px; font-size: 1rem; }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 660px; font-size: 1rem; }
+    .sec-title {
+      margin: 42px 0 18px; font-size: 0.84rem; text-transform: uppercase;
+      letter-spacing: 0.12em; color: var(--muted); font-weight: 700;
+    }
     .grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px; margin-top: 28px;
+      gap: 24px;
     }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
       overflow: hidden; display: flex; flex-direction: column;
     }
     .card.featured { border-color: var(--border-hi); }
+    .card.wide { grid-column: 1 / -1; }
     .video-box {
-      position: relative; background: #000; aspect-ratio: 9 / 16; max-height: 540px;
+      position: relative; background: #000; aspect-ratio: 9 / 16; max-height: 520px;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
+    .card.wide .video-box { aspect-ratio: 16 / 9; max-height: 560px; }
     video { width: 100%; height: 100%; object-fit: contain; background: #000; }
     .card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
     .meta { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; }
@@ -76,19 +82,38 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="brand"><span class="dot"></span> Raghavendra V — Short-Form &amp; Motion Edits</div>
-      <a class="cta-btn" href="mailto:axiomgrid.ai@gmail.com?subject=Short-Form%20Editing%20Inquiry">Contact</a>
+      <div class="brand"><span class="dot"></span> Raghavendra V &mdash; Real Estate &amp; Motion Edits</div>
+      <a class="cta-btn" href="mailto:axiomgrid.ai@gmail.com?subject=Video%20Editing%20Inquiry">Book a Test Edit</a>
     </header>
 
     <section class="hero">
-      <div class="eyebrow">Selected Retention &amp; Motion Cuts</div>
-      <h1>Clean pacing. Word-synced captions. Zero clutter.</h1>
+      <div class="eyebrow">Real Estate &amp; Short-Form Portfolio</div>
+      <h1>Architectural pacing. Clean color. Zero clutter.</h1>
       <p class="lead">
-        Custom short-form Reels, YouTube Shorts, and TikTok edits combining live-action B-roll, synchronized kinetic captions, data callouts, and normalized SFX sound design.
+        Vertical 9:16 property walkthroughs, 16:9 cinematic listing tours, and high-retention investor Reels with warm architectural color grading, beat-synced transitions, and -14 LUFS sound design.
       </p>
     </section>
 
+    <div class="sec-title">Real Estate Showcase (Vertical &amp; Widescreen)</div>
     <div class="grid">
+      <article class="card featured" id="luxury-walkthrough">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="assets/re_luxury_thumb.jpg">
+            <source src="assets/re_luxury_walkthrough_9x16.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="meta">0:22 &bull; 9:16 Vertical Walkthrough</div>
+          <h2>The Lakeview Residence &mdash; Luxury Reel</h2>
+          <p>Fast architectural walkthrough cutting from neighborhood aerials to sunlit interiors with warm color grading, minimal lower-thirds, and beat-synced transitions.</p>
+          <div class="tags">
+            <span class="tag">9:16 Vertical Reel</span>
+            <span class="tag">Architectural Grading</span>
+            <span class="tag">Sound Design</span>
+          </div>
+        </div>
+      </article>
+
       <article class="card featured" id="realestate-70-rule">
         <div class="video-box">
           <video controls playsinline preload="metadata" poster="assets/re_thumb.jpg">
@@ -96,18 +121,38 @@
           </video>
         </div>
         <div class="card-body">
-          <div class="meta">0:30 &bull; Real Estate Spec Edit</div>
+          <div class="meta">0:31 &bull; Real Estate Investor Breakdown</div>
           <h2>The 70% ARV Rule Breakdown</h2>
-          <p>Step-by-step property math overlay revealed in sync with spoken phrases, word-by-word highlighted captions, sidechain-ducked audio bed, and subtle SFX cues.</p>
+          <p>Word-synced progressive deal calculator card, smooth karaoke highlights locked to spoken timestamps, and sidechain-ducked background groove.</p>
           <div class="tags">
             <span class="tag">Word-Synced Captions</span>
-            <span class="tag">Progressive Deal Math</span>
-            <span class="tag">Music Ducking</span>
-            <span class="tag">Audio Normalized (-14 LUFS)</span>
+            <span class="tag">Deal Math HUD</span>
+            <span class="tag">Audio Ducking</span>
           </div>
         </div>
       </article>
 
+      <article class="card wide featured" id="estate-widescreen">
+        <div class="video-box">
+          <video controls playsinline preload="metadata" poster="assets/re_wide_thumb.jpg">
+            <source src="assets/re_widescreen_tour_16x9.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="card-body">
+          <div class="meta">0:18 &bull; 16:9 Widescreen Listing Showcase</div>
+          <h2>742 Cedar Ridge Estate &mdash; Architectural Tour</h2>
+          <p>Horizontal 1920&times;1080 property listing edit pairing interior-to-aerial visual flow, clean typography lower-thirds, and normalized -14 LUFS audio.</p>
+          <div class="tags">
+            <span class="tag">16:9 Full HD</span>
+            <span class="tag">Luxury Pacing</span>
+            <span class="tag">-14 LUFS Mastered</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="sec-title">Commercial &amp; Motion Graphics</div>
+    <div class="grid">
       <article class="card" id="editorial-hud">
         <div class="video-box">
           <video controls playsinline preload="metadata" poster="assets/flagship_thumb.jpg">
@@ -122,14 +167,13 @@
             <span class="tag">Motion Graphics</span>
             <span class="tag">Animated Counters</span>
             <span class="tag">SFX Sound Design</span>
-            <span class="tag">Color Grading</span>
           </div>
         </div>
       </article>
     </div>
 
     <footer>
-      <div>Ready to test on your raw clip? Send footage/script + target length + a reference.</div>
+      <div>Ready for a 24h test edit? Send raw footage + reference style.</div>
       <div><strong>axiomgrid.ai@gmail.com</strong> &bull; <a style="color:#facc15;text-decoration:none" href="https://github.com/axiomgridAI/lendloop" target="_blank" rel="noreferrer">GitHub Portfolio</a></div>
     </footer>
   </div>
