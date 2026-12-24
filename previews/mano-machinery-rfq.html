@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mano Industrial Machine Tools — HTTPS Machine Catalog &amp; RFQ Preview</title>
+<style>
+  :root { --bg:#fafaf9; --card:#ffffff; --border:#d6d3d1; --ink:#1c1917; --muted:#57534e; --accent:#c2410c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  .bar { background:#1c1917; color:#fafaf9; padding:10px 20px; font-size:.85rem; }
+  .bar-in { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .wrap { max-width:960px; margin:0 auto; padding:34px 20px 56px; }
+  .tag { display:inline-block; padding:4px 10px; border-radius:4px; background:#ffedd5; color:#9a3412; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; }
+  h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.12; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:640px; margin-bottom:24px; }
+  .panel { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:.82rem; font-weight:700; color:#44403c; }
+  input, select { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:.92rem; }
+  .actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; padding-top:8px; }
+  .btn { background:var(--accent); color:#fff; padding:12px 20px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+  .btn-dark { background:#1c1917; color:#fff; padding:12px 20px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+</style>
+</head>
+<body>
+  <div class="bar"><div class="bar-in"><span>Mano Industrial Machine Tools &bull; Adambakkam, Chennai</span><strong>HTTPS Concept &bull; +91 94440 50352</strong></div></div>
+  <main class="wrap">
+    <div class="tag">HTTPS-Secured B2B Machine RFQ Concept</div>
+    <h1>Industrial Corrugation &amp; Post-Press Machinery Desk</h1>
+    <p class="sub">Clean, secure HTTPS preview fixing dead footer catalog links and broken WhatsApp parameters—so plant managers select machine specs and send verified RFQs in one click.</p>
+
+    <section class="panel">
+      <label>Machine Category
+        <select id="cat">
+          <option>Corrugation Machine</option>
+          <option>Fully Automatic Post-Corrugation Line</option>
+          <option>Semi-Automatic Box Making Machinery</option>
+          <option>Custom Packaging Plant Spares</option>
+        </select>
+      </label>
+      <label>Target Output / Board Size
+        <input id="spec" value="52-inch / High-Speed Production" />
+      </label>
+      <label>Factory City / State
+        <input id="loc" value="Chennai, Tamil Nadu" />
+      </label>
+      <div class="actions">
+        <a id="waBtn" class="btn" target="_blank" rel="noreferrer" href="#">Send Spec on WhatsApp (+91 94440 50352)</a>
+        <a id="mailBtn" class="btn-dark" href="#">Email Sales Quote Request</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const els = ['cat','spec','loc'].map(id => document.getElementById(id));
+    function sync() {
+      const msg = `Machine Quote Inquiry\nCategory: ${els[0].value}\nSpec: ${els[1].value}\nPlant Location: ${els[2].value}`;
+      document.getElementById('waBtn').href = `https://wa.me/919444050352?text=${encodeURIComponent(msg)}`;
+      document.getElementById('mailBtn').href = `mailto:manomachine1977@gmail.com?subject=${encodeURIComponent('RFQ: ' + els[0].value)}&body=${encodeURIComponent(msg)}`;
+    }
+    els.forEach(e => e.addEventListener('input', sync));
+    sync();
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Proteck Machinery — Unobstructed B2B Machine RFQ Desk Preview</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --ink:#0f172a; --muted:#475569; --accent:#0f766e; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  .bar { background:#0f172a; color:#f8fafc; padding:10px 20px; font-size:.85rem; }
+  .bar-in { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .wrap { max-width:960px; margin:0 auto; padding:34px 20px 56px; }
+  .tag { display:inline-block; padding:4px 10px; border-radius:4px; background:#ccfbf1; color:#115e59; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; }
+  h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.12; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:640px; margin-bottom:24px; }
+  .panel { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:.82rem; font-weight:700; color:#334155; }
+  input, select { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:.92rem; }
+  .actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; padding-top:8px; }
+  .btn { background:var(--accent); color:#fff; padding:12px 20px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+</style>
+</head>
+<body>
+  <div class="bar"><div class="bar-in"><span>Proteck Machinery Pvt. Ltd. &bull; Chennai &amp; Bengaluru</span><strong>Chennai: +91-44-2450-6054 &bull; BLR: +91-80-2860-1974</strong></div></div>
+  <main class="wrap">
+    <div class="tag">Zero-Popup B2B Machine Inquiry Portal Concept</div>
+    <h1>Proteck Precision &amp; Industrial Machinery RFQ</h1>
+    <p class="sub">Popup-free, instant-loading industrial buyer portal routing machine tool and sheet-metal inquiries straight to the right regional sales desk across India.</p>
+
+    <section class="panel">
+      <label>Equipment Division
+        <select id="div">
+          <option>CNC &amp; Precision Machine Tools</option>
+          <option>Sheet Metal Machinery</option>
+          <option>Post-Press &amp; Print Finishing</option>
+          <option>Service &amp; Spares Support</option>
+        </select>
+      </label>
+      <label>Target Branch
+        <select id="branch">
+          <option>Chennai HQ (Shollinganallur)</option>
+          <option>Bengaluru Regional Office</option>
+          <option>Pune / Delhi / Hyderabad</option>
+        </select>
+      </label>
+      <label>Company / Contact Number
+        <input id="comp" value="Industrial Buyer RFQ" />
+      </label>
+      <div class="actions">
+        <a id="mailBtn" class="btn" href="#">Send Technical RFQ to Proteck Sales</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const els = ['div','branch','comp'].map(id => document.getElementById(id));
+    function sync() {
+      const targetEmail = els[0].value.includes('Machine Tools') ? 'mtdsales@proteck.co.in' : 'sales@proteck.co.in';
+      const msg = `B2B Machinery Inquiry\nDivision: ${els[0].value}\nPreferred Branch: ${els[1].value}\nCompany: ${els[2].value}`;
+      document.getElementById('mailBtn').href = `mailto:${targetEmail}?subject=${encodeURIComponent('RFQ: ' + els[0].value)}&body=${encodeURIComponent(msg)}`;
+    }
+    els.forEach(e => e.addEventListener('change', sync));
+    els[2].addEventListener('input', sync);
+    sync();
+  </script>
+</body>
+</html>

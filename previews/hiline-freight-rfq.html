@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hi-Line Shipping Services — Instant B2B Freight RFQ Concept</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --ink:#0f172a; --muted:#475569; --accent:#0369a1; --green:#15803d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  .bar { background:#0f172a; color:#f8fafc; padding:10px 20px; font-size:.85rem; }
+  .bar-in { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .wrap { max-width:980px; margin:0 auto; padding:34px 20px 56px; }
+  .tag { display:inline-block; padding:4px 10px; border-radius:4px; background:#e0f2fe; color:var(--accent); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; }
+  h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.12; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:650px; margin-bottom:26px; }
+  .rfq { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--accent); border-radius:10px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:.82rem; font-weight:700; color:#334155; }
+  input, select { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:.92rem; background:#fff; }
+  .actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; padding-top:8px; align-items:center; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:12px 20px; border-radius:6px; font-weight:700; cursor:pointer; text-decoration:none; font-size:.9rem; }
+  .btn-wa { background:var(--green); color:#fff; padding:12px 20px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+  .branches { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top:24px; }
+  .bcard { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; font-size:.88rem; color:var(--muted); }
+  .bcard strong { display:block; color:var(--ink); margin-bottom:4px; }
+</style>
+</head>
+<body>
+  <div class="bar"><div class="bar-in"><span>Hi-Line Shipping Services Pvt. Ltd. &bull; Royapuram, Chennai</span><strong>Freight Desk: +91 89392 35577</strong></div></div>
+  <main class="wrap">
+    <div class="tag">Sub-1s B2B Freight Quote Portal Concept</div>
+    <h1>Instant Ocean, Air &amp; Customs Quote Desk</h1>
+    <p class="sub">Interactive fast-loading RFQ layer built to eliminate 7.4s image delays and broken WhatsApp icons—so exporters and importers submit lane details directly to your pricing team in 20 seconds.</p>
+
+    <section class="rfq">
+      <label>Service Mode
+        <select id="mode">
+          <option>Ocean Freight (FCL Container)</option>
+          <option>Ocean Freight (LCL Consolidation)</option>
+          <option>Air Cargo</option>
+          <option>Customs Clearance &amp; Multimodal</option>
+        </select>
+      </label>
+      <label>Origin / Port of Loading
+        <input id="pol" value="Chennai / Ennore Port" />
+      </label>
+      <label>Destination Port
+        <input id="pod" value="Jebel Ali / Rotterdam" />
+      </label>
+      <label>Cargo Volume / Weight
+        <input id="vol" value="1x 20ft FCL (~18 MT)" />
+      </label>
+      <div class="actions">
+        <a id="mailBtn" class="btn" href="#">Send RFQ to Pricing Desk</a>
+        <a id="waBtn" class="btn-wa" target="_blank" rel="noreferrer" href="#">Send via WhatsApp (+91 89392 35577)</a>
+      </div>
+    </section>
+
+    <section class="branches">
+      <div class="bcard"><strong>Chennai Corporate HQ</strong>East Madha Church St, Royapuram &bull; pricing@hilineshipping.in</div>
+      <div class="bcard"><strong>Mumbai &amp; Nhava Sheva Desk</strong>CBD Belapur, Navi Mumbai &bull; +91 22 4717 5577</div>
+      <div class="bcard"><strong>Bengaluru &amp; Coimbatore</strong>Air &amp; ICD Clearance &bull; +91 91769 93377</div>
+    </section>
+  </main>
+  <script>
+    const els = ['mode','pol','pod','vol'].map(id => document.getElementById(id));
+    function sync() {
+      const msg = `Freight RFQ Request\nMode: ${els[0].value}\nPOL: ${els[1].value}\nPOD: ${els[2].value}\nVolume: ${els[3].value}`;
+      document.getElementById('mailBtn').href = `mailto:pricing@hilineshipping.in?subject=${encodeURIComponent('Freight RFQ: ' + els[0].value)}&body=${encodeURIComponent(msg)}`;
+      document.getElementById('waBtn').href = `https://wa.me/918939235577?text=${encodeURIComponent(msg)}`;
+    }
+    els.forEach(e => e.addEventListener('input', sync));
+    sync();
+  </script>
+</body>
+</html>

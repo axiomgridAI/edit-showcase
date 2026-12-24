@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dev Associates — Commercial Turnkey BOQ &amp; Consultation Preview (Bengaluru)</title>
+<style>
+  :root { --bg:#f5f5f4; --card:#ffffff; --border:#d6d3d1; --ink:#18181b; --muted:#52525b; --accent:#1d4ed8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  .bar { background:#18181b; color:#fafafa; padding:10px 20px; font-size:.85rem; }
+  .bar-in { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .wrap { max-width:960px; margin:0 auto; padding:34px 20px 56px; }
+  .tag { display:inline-block; padding:4px 10px; border-radius:4px; background:#dbeafe; color:var(--accent); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; }
+  h1 { font-family:Georgia,serif; font-size:clamp(1.9rem,4vw,2.75rem); line-height:1.12; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:640px; margin-bottom:24px; }
+  .panel { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:10px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:.82rem; font-weight:700; color:#3f3f46; }
+  input, select { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:.92rem; }
+  .actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; padding-top:8px; }
+  .btn { background:var(--accent); color:#fff; padding:12px 20px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+  .btn-wa { background:#15803d; color:#fff; padding:12px 20px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+</style>
+</head>
+<body>
+  <div class="bar"><div class="bar-in"><span>Dev Associates &bull; Horamavu, Bengaluru</span><strong>Turnkey Commercial &amp; Modular Desk: +91 99003 22862</strong></div></div>
+  <main class="wrap">
+    <div class="tag">Commercial Turnkey &amp; BOQ Consultation Concept</div>
+    <h1>Turnkey Commercial &amp; Modular Execution</h1>
+    <p class="sub">Unblocked mobile-first project intake replacing dead header CTAs—letting corporate and commercial buyers request a site visit or BOQ review in two taps.</p>
+
+    <section class="panel">
+      <label>Project Scope
+        <select id="scope">
+          <option>Corporate Office Fit-Out (Turnkey)</option>
+          <option>Commercial Retail / Showroom Interiors</option>
+          <option>Modular Workstations &amp; Acoustic Partitions</option>
+          <option>Full Civil &amp; Interior Renovation</option>
+        </select>
+      </label>
+      <label>Approximate Area (Sq. Ft.)
+        <input id="sqft" value="3,500 sq. ft." />
+      </label>
+      <label>Bengaluru Locality
+        <input id="area" value="Whitefield / Indiranagar" />
+      </label>
+      <div class="actions">
+        <a id="waBtn" class="btn-wa" target="_blank" rel="noreferrer" href="#">Book Site Visit via WhatsApp (+91 99003 22862)</a>
+        <a id="mailBtn" class="btn" href="#">Email BOQ Request</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const els = ['scope','sqft','area'].map(id => document.getElementById(id));
+    function sync() {
+      const msg = `Turnkey Project Inquiry\nScope: ${els[0].value}\nArea: ${els[1].value}\nLocation: ${els[2].value}`;
+      document.getElementById('waBtn').href = `https://wa.me/919900322862?text=${encodeURIComponent(msg)}`;
+      document.getElementById('mailBtn').href = `mailto:arundevassociates@gmail.com?subject=${encodeURIComponent('Turnkey BOQ Inquiry: ' + els[0].value)}&body=${encodeURIComponent(msg)}`;
+    }
+    els.forEach(e => e.addEventListener('input', sync));
+    sync();
+  </script>
+</body>
+</html>
