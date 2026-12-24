@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GalxC Cooling Services — Industrial Chiller &amp; Hire Quote Concept</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --ink:#0f172a; --muted:#475569; --accent:#0284c7; --emer:#047857; --warn:#b91c1c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  .poc { background:#fef3c7; color:#78350f; border-bottom:1px solid #fde68a; padding:7px 20px; font-size:.8rem; font-weight:700; text-align:center; }
+  .bar { background:#0f172a; color:#f8fafc; padding:10px 20px; font-size:.85rem; }
+  .bar-in { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; }
+  .bar a { color:#7dd3fc; text-decoration:none; font-weight:700; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+  .tag { display:inline-block; padding:4px 10px; border-radius:4px; background:#e0f2fe; color:var(--accent); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; }
+  h1 { font-size:clamp(1.75rem,3.8vw,2.5rem); line-height:1.12; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:680px; margin-bottom:24px; }
+  .rfq { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--accent); border-radius:10px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:.82rem; font-weight:700; color:#334155; }
+  input, select { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:.92rem; background:#fff; }
+  .summary { grid-column:1 / -1; background:#f0f9ff; border:1px solid #bae6fd; border-radius:8px; padding:12px 14px; font-size:.85rem; color:#0c4a6e; }
+  .actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; padding-top:6px; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:12px 20px; border-radius:6px; font-weight:700; cursor:pointer; text-decoration:none; font-size:.9rem; }
+  .btn-em { background:var(--warn); color:#fff; padding:12px 20px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; font-size:.87rem; color:var(--muted); }
+  .card strong { display:block; color:var(--ink); margin-bottom:4px; }
+</style>
+</head>
+<body>
+  <div class="poc">Rough Working Proof-of-Concept Prototype (Not Final Design — Built for GalxC Cooling Services)</div>
+  <div class="bar"><div class="bar-in"><span>GalxC Cooling Services Ltd &bull; Southampton (SO40 3WW) &amp; Coalville</span><div><a href="tel:02381891942">02381 891942</a> &nbsp;|&nbsp; <a href="mailto:info@galxc.co.uk">info@galxc.co.uk</a></div></div></div>
+  <main class="wrap">
+    <div class="tag">Chiller Spec &amp; 24/7 Dispatch Triage</div>
+    <h1>Industrial Chiller, Low-GWP &amp; Emergency Hire Desk</h1>
+    <p class="sub">Zero-overlay mobile &amp; desktop spec intake replacing broken placeholder email links—routing new turnkey plants, R290 low-GWP upgrades, chiller hire, and urgent breakdowns straight to your engineers.</p>
+
+    <section class="rfq">
+      <label>Requirement Type
+        <select id="req">
+          <option>Turnkey Chiller Supply &amp; Installation</option>
+          <option>Emergency Chiller Hire / Breakdown Cover</option>
+          <option>Data Centre CRAC / Free-Cooling System</option>
+          <option>Low-GWP R290 / Cold Storage Upgrade</option>
+          <option>Planned Preventative Maintenance (PPM)</option>
+        </select>
+      </label>
+      <label>Estimated Cooling Load (kW)
+        <select id="kw">
+          <option>10 – 50 kW (Compact Process)</option>
+          <option>50 – 250 kW (Mid Industrial / HVAC)</option>
+          <option>250 – 1,000+ kW (Heavy Process / Data Centre)</option>
+          <option>Need Site Load Survey</option>
+        </select>
+      </label>
+      <label>UK Site Region
+        <input id="loc" value="Southampton / South East" />
+      </label>
+      <label>Target Timeline / Priority
+        <select id="prio">
+          <option>Urgent Breakdown (Same/Next Day)</option>
+          <option>Hire Required This Week</option>
+          <option>Scheduled Capital Project (1–3 Months)</option>
+        </select>
+      </label>
+      <div id="routeBox" class="summary"></div>
+      <div class="actions">
+        <a id="mailBtn" class="btn" href="#">Send Technical Spec to info@galxc.co.uk</a>
+        <a class="btn-em" href="tel:02381891942">24/7 Breakdown Line: 02381 891942</a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card"><strong>Process &amp; Data Centre Cooling</strong>Free-cooling chillers, adiabatic units, CRAC systems, and blast freezers engineered for uptime.</div>
+      <div class="card"><strong>Low GWP &amp; R290 Compliance</strong>Future-proof F-Gas transitions and energy-saving chiller retrofits across the UK.</div>
+      <div class="card"><strong>Southampton &amp; Coalville Hubs</strong>Nutwood Way, Totton (SO40 3WW) &amp; Midlands Service Depot &bull; info@galxc.co.uk.</div>
+    </section>
+  </main>
+  <script>
+    const els = ['req','kw','loc','prio'].map(id => document.getElementById(id));
+    function sync() {
+      const tag = els[3].value.includes('Urgent') ? 'PRIORITY DISPATCH → Call 02381 891942 or email urgent brief' : 'ENGINEERING QUOTE → Direct routing to info@galxc.co.uk';
+      document.getElementById('routeBox').textContent = `${tag} | ${els[0].value} • ${els[1].value} • ${els[2].value}`;
+      const body = `GalxC Cooling Inquiry\nRequirement: ${els[0].value}\nCapacity: ${els[1].value}\nUK Location: ${els[2].value}\nPriority: ${els[3].value}\n\nSite contact details:`;
+      document.getElementById('mailBtn').href = `mailto:info@galxc.co.uk?subject=${encodeURIComponent('Cooling Inquiry: ' + els[0].value + ' (' + els[2].value + ')')}&body=${encodeURIComponent(body)}`;
+    }
+    els.forEach(e => e.addEventListener('input', sync));
+    sync();
+  </script>
+</body>
+</html>

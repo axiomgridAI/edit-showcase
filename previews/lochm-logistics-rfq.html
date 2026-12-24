@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loch M Fraser Logistics — Clean Australian Freight &amp; Customs RFQ Concept</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --ink:#0f172a; --muted:#475569; --accent:#0f4c81; --teal:#0d9488; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  .poc { background:#fef3c7; color:#78350f; border-bottom:1px solid #fde68a; padding:7px 20px; font-size:.8rem; font-weight:700; text-align:center; }
+  .bar { background:var(--accent); color:#fff; padding:10px 20px; font-size:.85rem; }
+  .bar-in { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; }
+  .bar a { color:#fde68a; text-decoration:none; font-weight:700; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+  .tag { display:inline-block; padding:4px 10px; border-radius:4px; background:#ccfbf1; color:#0f766e; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; }
+  h1 { font-size:clamp(1.75rem,3.8vw,2.5rem); line-height:1.12; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:680px; margin-bottom:24px; }
+  .rfq { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--accent); border-radius:10px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:.82rem; font-weight:700; color:#334155; }
+  input, select { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:.92rem; background:#fff; }
+  .summary { grid-column:1 / -1; background:#f0fdfa; border:1px solid #99f6e4; border-radius:8px; padding:12px 14px; font-size:.85rem; color:#115e59; }
+  .actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; padding-top:6px; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:12px 20px; border-radius:6px; font-weight:700; cursor:pointer; text-decoration:none; font-size:.9rem; }
+  .btn-sec { background:#fff; color:var(--ink); border:1px solid var(--border); padding:11px 18px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; margin-top:24px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:16px; font-size:.87rem; color:var(--muted); }
+  .card strong { display:block; color:var(--ink); margin-bottom:4px; }
+</style>
+</head>
+<body>
+  <div class="poc">Rough Working Proof-of-Concept Prototype (Not Final Design — Built for Loch M Fraser Logistics)</div>
+  <div class="bar"><div class="bar-in"><span>Loch M Fraser Logistics Pty Ltd &bull; Melbourne (Tullamarine VIC) &amp; Brisbane (Banyo QLD)</span><div><a href="tel:1300056246">1300 056 246</a> &nbsp;|&nbsp; <a href="mailto:info@lochm.com.au">info@lochm.com.au</a></div></div></div>
+  <main class="wrap">
+    <div class="tag">Zero-Error Freight &amp; Customs Desk</div>
+    <h1>Instant Air, Sea, Customs &amp; 3PL Quote Portal</h1>
+    <p class="sub">Clean, mobile-ready replacement for broken ASPX calculator boxes and duplicate port dropdowns—capturing lane, cargo volume/weight, and clearance scope cleanly for your sales &amp; customs brokers.</p>
+
+    <section class="rfq">
+      <label>Freight &amp; Logistics Mode
+        <select id="mode">
+          <option>Sea Freight (LCL Consolidation)</option>
+          <option>Sea Freight (20ft / 40ft FCL)</option>
+          <option>Air Cargo Import / Export</option>
+          <option>Customs Clearance &amp; Consultancy</option>
+          <option>3PL Warehousing &amp; Transport</option>
+        </select>
+      </label>
+      <label>Origin Port / Hub
+        <select id="pol">
+          <option>Shanghai (CNSHA)</option>
+          <option>Ningbo (CNNGB)</option>
+          <option>Qingdao (CNTAO)</option>
+          <option>Guangzhou / Shenzhen</option>
+          <option>Singapore (SGSIN)</option>
+          <option>Los Angeles / Chicago / UK</option>
+          <option>Auckland / Lyttelton (NZ)</option>
+        </select>
+      </label>
+      <label>Australian Destination Port
+        <select id="pod">
+          <option>Melbourne (AUMEL)</option>
+          <option>Brisbane (AUBNE)</option>
+          <option>Sydney (AUSYD)</option>
+          <option>Fremantle / Adelaide</option>
+        </select>
+      </label>
+      <label>Volume (CBM) or Weight (kg)
+        <input id="vol" value="4.2 CBM / 1,450 kg (Palletised)" />
+      </label>
+      <div id="laneBox" class="summary"></div>
+      <div class="actions">
+        <a id="mailBtn" class="btn" href="#">Send Freight Quote Request (info@lochm.com.au)</a>
+        <a class="btn-sec" href="tel:1300056246">Call Australia Desk: 1300 056 246</a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card"><strong>Licensed Customs Brokerage</strong>Tariff classification, AQIS/biosecurity clearance, and import/export advisory across Australia.</div>
+      <div class="card"><strong>3PL Storage &amp; Distribution</strong>1 Trade Park Drive, Tullamarine VIC 3043 &amp; Banyo QLD warehousing integrated with transport.</div>
+      <div class="card"><strong>Direct Account Routing</strong>Supports general rates (`info@lochm.com.au`) or direct sales &amp; brokerage team routing.</div>
+    </section>
+  </main>
+  <script>
+    const els = ['mode','pol','pod','vol'].map(id => document.getElementById(id));
+    function sync() {
+      document.getElementById('laneBox').textContent = `Verified Lane Brief: ${els[0].value} | ${els[1].value} → ${els[2].value} | Cargo: ${els[3].value}`;
+      const body = `Loch M Fraser Freight & Customs RFQ\nService Mode: ${els[0].value}\nOrigin: ${els[1].value}\nDestination: ${els[2].value}\nVolume / Weight: ${els[3].value}\n\nCargo / Incoterms notes:`;
+      document.getElementById('mailBtn').href = `mailto:info@lochm.com.au?subject=${encodeURIComponent('Freight RFQ: ' + els[1].value + ' to ' + els[2].value)}&body=${encodeURIComponent(body)}`;
+    }
+    els.forEach(e => e.addEventListener('input', sync));
+    sync();
+  </script>
+</body>
+</html>
