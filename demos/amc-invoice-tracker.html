@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AMC Renewal &amp; Overdue Invoice Reminder Portal — Live Demo | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .tag { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; width:fit-content; }
+  h1 { font-size:clamp(1.65rem,3.4vw,2.25rem); line-height:1.12; }
+  .sub { color:var(--muted); max-width:740px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; }
+  .kbox { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .kbox small { display:block; font-size:0.72rem; color:#64748b; text-transform:uppercase; font-weight:700; letter-spacing:0.04em; }
+  .kbox strong { font-size:1.35rem; color:#0f172a; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+  .form-row { display:grid; grid-template-columns:1.2fr 1fr 0.7fr 0.9fr 1fr auto; gap:8px; align-items:end; }
+  @media (max-width:920px) { .form-row { grid-template-columns:1fr 1fr; } }
+  label { font-size:0.75rem; font-weight:700; color:#334155; display:flex; flex-direction:column; gap:4px; }
+  input, select { padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; background:#fff; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:9px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.84rem; text-decoration:none; display:inline-block; }
+  .btn-ok { background:var(--ok); color:#fff; border:none; padding:6px 10px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.76rem; text-decoration:none; display:inline-block; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:6px 10px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.76rem; text-decoration:none; display:inline-block; }
+  table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+  th { background:#fff3eb; color:#9a3412; text-align:left; padding:10px; border-bottom:1px solid var(--border); font-size:0.73rem; text-transform:uppercase; letter-spacing:0.04em; }
+  td { padding:10px; border-bottom:1px solid #e2e8f0; vertical-align:middle; }
+  .pill { display:inline-block; padding:3px 8px; border-radius:999px; font-size:0.72rem; font-weight:800; }
+  .p-bad { background:#fee2e2; color:var(--bad); }
+  .p-warn { background:#fef3c7; color:var(--warn); }
+  .p-ok { background:#dcfce7; color:var(--ok); }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; AMC Renewal &amp; Overdue Invoice Reminder Portal</span>
+    <a href="https://axiomgridai.github.io/">axiomgridai.github.io</a>
+  </header>
+  <main class="wrap">
+    <div class="tag">Built for HVAC, CCTV, Solar, IT &amp; Service Teams</div>
+    <h1>Never Miss an AMC Renewal or Overdue Payment Again</h1>
+    <p class="sub">Interactive browser tracker saving service contractors hours of Excel chasing. Add contracts, see overdue status automatically, and launch pre-filled WhatsApp or Email reminders in one click. All data stays private in your browser.</p>
+
+    <section class="kpis">
+      <div class="kbox"><small>Total Pending</small><strong id="kPending">₹0</strong></div>
+      <div class="kbox"><small>Overdue Accounts</small><strong id="kOverdue" style="color:#b91c1c;">0</strong></div>
+      <div class="kbox"><small>Due Next 15 Days</small><strong id="kSoon" style="color:#b45309;">0</strong></div>
+      <div class="kbox"><small>Collected / Active</small><strong id="kPaid" style="color:#15803d;">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="font-size:0.9rem;">Add Client Contract / Invoice</strong>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-sec" id="exportCsv">Export CSV</button>
+          <button type="button" class="btn-sec" id="resetDemo">Reset Demo Data</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Client / Site Name<input id="fClient" placeholder="Apex Cold Storage" /></label>
+        <label>Service / AMC Scope<input id="fScope" placeholder="Chiller Annual Maintenance" /></label>
+        <label>Amount (₹)<input id="fAmt" type="number" min="0" placeholder="18500" /></label>
+        <label>Due Date<input id="fDue" type="date" /></label>
+        <label>Contact Email / Phone<input id="fContact" placeholder="ops@client.com / +91..." /></label>
+        <button type="button" class="btn" id="addBtn">+ Add</button>
+      </div>
+    </section>
+
+    <section class="panel" style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Client &amp; Scope</th>
+            <th>Amount</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>1-Click Reminder</th>
+            <th>Mark</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+<script>
+  const KEY = 'axiomgrid_amc_tracker_v1';
+  const today = new Date();
+  const iso = (offset) => {
+    const d = new Date(today.getTime() + offset * 86400000);
+    return d.toISOString().slice(0, 10);
+  };
+  const DEFAULTS = [
+    { id:1, client:'Sri Balaji Diagnostics', scope:'HVAC Quarterly AMC', amt:24000, due:iso(-9), email:'accounts@balajidiag.in', phone:'919840011223', paid:false },
+    { id:2, client:'Kaveri Precision Works', scope:'CNC Coolant & Chiller Service', amt:38500, due:iso(-2), email:'maint@kaveriworks.in', phone:'919444011224', paid:false },
+    { id:3, client:'GreenPark Towers Assoc.', scope:'CCTV & Access Control AMC', amt:16000, due:iso(6), email:'manager@greenpark.in', phone:'919840122334', paid:false },
+    { id:4, client:'Metro Logistics Hub', scope:'Solar Inverter Cleaning & Audit', amt:29000, due:iso(14), email:'admin@metrohub.in', phone:'919940233445', paid:false },
+    { id:5, client:'Vasanth Dental Care', scope:'Equipment Calibration Plan', amt:12000, due:iso(-20), email:'desk@vasanthdental.in', phone:'919840344556', paid:true }
+  ];
+
+  let items = load();
+  function load() {
+    try { const raw = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(raw) && raw.length ? raw : DEFAULTS.slice(); }
+    catch { return DEFAULTS.slice(); }
+  }
+  function save() { localStorage.setItem(KEY, JSON.stringify(items)); render(); }
+  function diffDays(dateStr) {
+    const d = new Date(dateStr + 'T00:00:00');
+    const t = new Date(today.toISOString().slice(0,10) + 'T00:00:00');
+    return Math.round((d - t) / 86400000);
+  }
+  function render() {
+    let pending = 0, overdue = 0, soon = 0, paid = 0;
+    const rows = items.map(it => {
+      const dd = diffDays(it.due);
+      let badge = '';
+      if (it.paid) { paid++; badge = `<span class="pill p-ok">Paid / Active</span>`; }
+      else {
+        pending += Number(it.amt || 0);
+        if (dd < 0) { overdue++; badge = `<span class="pill p-bad">Overdue ${Math.abs(dd)}d</span>`; }
+        else if (dd <= 15) { soon++; badge = `<span class="pill p-warn">Due in ${dd}d</span>`; }
+        else { badge = `<span class="pill p-ok">On Track (${dd}d)</span>`; }
+      }
+      const msg = `Hi ${it.client} team,\n\nFriendly reminder regarding your ${it.scope} (₹${Number(it.amt).toLocaleString('en-IN')}), due on ${it.due}. Please let us know if you need a fresh invoice copy or would like to schedule the visit.\n\nThank you!`;
+      const waHref = it.phone ? `https://wa.me/${it.phone.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}` : '#';
+      const mailHref = it.email ? `mailto:${it.email}?subject=${encodeURIComponent('Reminder: ' + it.scope + ' — Due ' + it.due)}&body=${encodeURIComponent(msg)}` : '#';
+      return `<tr>
+        <td><strong>${it.client}</strong><br/><span style="color:#64748b;font-size:0.78rem;">${it.scope}</span></td>
+        <td><strong>₹${Number(it.amt).toLocaleString('en-IN')}</strong></td>
+        <td>${it.due}</td>
+        <td>${badge}</td>
+        <td style="white-space:nowrap;">
+          <a class="btn-ok" target="_blank" rel="noreferrer" href="${waHref}">WhatsApp</a>
+          <a class="btn-sec" href="${mailHref}">Email</a>
+        </td>
+        <td><button type="button" class="btn-sec" onclick="togglePaid(${it.id})">${it.paid ? 'Reopen' : 'Mark Paid'}</button></td>
+      </tr>`;
+    }).join('');
+    document.getElementById('tbody').innerHTML = rows;
+    document.getElementById('kPending').textContent = '₹' + pending.toLocaleString('en-IN');
+    document.getElementById('kOverdue').textContent = overdue;
+    document.getElementById('kSoon').textContent = soon;
+    document.getElementById('kPaid').textContent = paid;
+  }
+
+  window.togglePaid = (id) => {
+    items = items.map(it => it.id === id ? { ...it, paid: !it.paid } : it);
+    save();
+  };
+  document.getElementById('fDue').value = iso(7);
+  document.getElementById('addBtn').addEventListener('click', () => {
+    const client = document.getElementById('fClient').value.trim();
+    const scope = document.getElementById('fScope').value.trim() || 'Annual Maintenance';
+    const amt = Number(document.getElementById('fAmt').value) || 0;
+    const due = document.getElementById('fDue').value || iso(7);
+    const contact = document.getElementById('fContact').value.trim();
+    if (!client) return;
+    const isMail = contact.includes('@');
+    items.unshift({ id: Date.now(), client, scope, amt, due, email: isMail ? contact : '', phone: isMail ? '' : contact.replace(/\D/g,''), paid: false });
+    document.getElementById('fClient').value = '';
+    document.getElementById('fScope').value = '';
+    document.getElementById('fAmt').value = '';
+    save();
+  });
+  document.getElementById('resetDemo').addEventListener('click', () => { items = DEFAULTS.slice(); save(); });
+  document.getElementById('exportCsv').addEventListener('click', () => {
+    const csv = ['Client,Scope,Amount,Due Date,Status', ...items.map(i => `"${i.client}","${i.scope}",${i.amt},${i.due},${i.paid?'Paid':'Pending'}`)].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'axiomgrid_amc_reminders.csv';
+    a.click();
+  });
+  render();
+</script>
+</body>
+</html>
