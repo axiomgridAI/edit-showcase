@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Invoice &amp; BOQ Text-to-Excel Workbench — Zero Upload Demo | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --ok:#15803d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:1060px; margin:0 auto; padding:28px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .tag { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; width:fit-content; }
+  h1 { font-size:clamp(1.65rem,3.4vw,2.3rem); line-height:1.12; }
+  .sub { color:var(--muted); max-width:720px; }
+  .grid { display:grid; grid-template-columns:1fr 1.2fr; gap:18px; align-items:start; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+  textarea { width:100%; min-height:240px; padding:12px; border:1px solid #cbd5e1; border-radius:8px; font-family:ui-monospace,Consolas,monospace; font-size:0.84rem; line-height:1.5; background:#fff; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+  .btn-ok { background:var(--ok); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:9px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.82rem; }
+  table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+  th { background:#fff3eb; color:#9a3412; text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); font-size:0.75rem; text-transform:uppercase; }
+  th.num, td.num { text-align:right; }
+  td { padding:9px 10px; border-bottom:1px solid #e2e8f0; }
+  .kpi { display:flex; gap:14px; flex-wrap:wrap; }
+  .kbox { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; min-width:130px; }
+  .kbox small { display:block; font-size:0.72rem; color:#64748b; text-transform:uppercase; font-weight:700; }
+  .kbox strong { font-size:1.1rem; color:#0f172a; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; Zero-Upload Invoice / BOQ Extractor Demo</span>
+    <a href="https://axiomgridai.github.io/">axiomgridai.github.io</a>
+  </header>
+
+  <main class="wrap">
+    <div class="tag">100% Private Browser Processing</div>
+    <h1>Messy Supplier Quotes &amp; Bills → Clean Excel (.CSV)</h1>
+    <p class="sub">Paste raw text copied from any PDF invoice, BOQ, or supplier email. All extraction runs locally inside your browser — nothing is uploaded to external servers.</p>
+
+    <div class="grid">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong style="font-size:0.9rem;">Raw Copied PDF / Email Text</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-sec" id="loadGst">GST Invoice</button>
+            <button type="button" class="btn-sec" id="loadBoq">BOQ Quote</button>
+          </div>
+        </div>
+        <textarea id="raw"></textarea>
+        <div class="actions">
+          <button type="button" class="btn" id="parseBtn">Extract Line Items →</button>
+          <button type="button" class="btn-ok" id="dlBtn">Download Excel (.CSV)</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="kpi">
+          <div class="kbox"><small>Items Found</small><strong id="kCount">0</strong></div>
+          <div class="kbox"><small>Total Qty</small><strong id="kQty">0</strong></div>
+          <div class="kbox"><small>Subtotal</small><strong id="kSum">0.00</strong></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Item / Description</th>
+                <th class="num">Qty</th>
+                <th class="num">Unit Rate</th>
+                <th class="num">Line Total</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <div style="font-size:0.78rem;color:#64748b;">
+          Need multi-page scanned PDF OCR or automated Gmail-to-Google-Sheets syncing? We build custom pipelines around your exact vendor formats.
+        </div>
+      </section>
+    </div>
+  </main>
+
+<script>
+  const SAMPLES = {
+    gst: `Aluminium Bracket 6082-T6 | Qty: 40 | Rate: 285.50\nM8 Stainless Fastener Pack | 12 | 420.00\nCNC Milling Setup Fee - 1 x 3,500.00\nSurface Anodising Batch | Qty 40 | 95.00\nSurface Packing & Freight | 1 | 1,150.00`,
+    boq: `False Ceiling Gypsum Board (sqft) | 1200 | 88.00\nLED Recessed Panel 18W | Qty: 36 | Rate: 640.00\nModular Workstation Desk 4-Seater | 6 | 14,500.00\nCAT6 Structured Cabling Points | 24 | 1,250.00\nPainting & Wall Finish (sqft) | 2800 | 26.50`
+  };
+
+  let rows = [];
+  function num(s) { return parseFloat(String(s).replace(/,/g, '')) || 0; }
+
+  function parseText(text) {
+    const out = [];
+    text.split(/\r?\n/).forEach(line => {
+      const clean = line.trim();
+      if (!clean) return;
+      // Pattern 1: pipe or tab separated: Desc | Qty | Rate
+      let parts = clean.split(/\||\t/).map(s => s.trim()).filter(Boolean);
+      if (parts.length >= 3) {
+        const desc = parts[0];
+        const qty = num(parts[1].replace(/[^\d.,]/g, ''));
+        const rate = num(parts[2].replace(/[^\d.,]/g, ''));
+        if (desc && qty > 0) { out.push({ desc, qty, rate, total: qty * rate }); return; }
+      }
+      // Pattern 2: "Desc - 2 x 1,500.00"
+      const m = clean.match(/^(.+?)\s*[-–:]\s*([\d.,]+)\s*[x×]\s*([\d.,]+)/i);
+      if (m) {
+        const qty = num(m[2]), rate = num(m[3]);
+        out.push({ desc: m[1].trim(), qty, rate, total: qty * rate });
+      }
+    });
+    return out;
+  }
+
+  function render() {
+    rows = parseText(document.getElementById('raw').value);
+    const totalQty = rows.reduce((a, r) => a + r.qty, 0);
+    const totalSum = rows.reduce((a, r) => a + r.total, 0);
+    document.getElementById('kCount').textContent = rows.length;
+    document.getElementById('kQty').textContent = totalQty.toLocaleString('en-IN');
+    document.getElementById('kSum').textContent = totalSum.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('tbody').innerHTML = rows.length
+      ? rows.map(r => `<tr><td>${r.desc}</td><td class="num">${r.qty}</td><td class="num">${r.rate.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td><td class="num"><strong>${r.total.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong></td></tr>`).join('')
+      : `<tr><td colspan="4" style="color:#64748b;text-align:center;padding:24px;">No structured lines detected yet. Use "Description | Qty | Rate" or "Description - Qty x Rate".</td></tr>`;
+  }
+
+  document.getElementById('loadGst').addEventListener('click', () => { document.getElementById('raw').value = SAMPLES.gst; render(); });
+  document.getElementById('loadBoq').addEventListener('click', () => { document.getElementById('raw').value = SAMPLES.boq; render(); });
+  document.getElementById('parseBtn').addEventListener('click', render);
+  document.getElementById('dlBtn').addEventListener('click', () => {
+    if (!rows.length) return;
+    const csv = ['Description,Quantity,Unit Rate,Line Total', ...rows.map(r => `"${r.desc.replace(/"/g,'""')}",${r.qty},${r.rate.toFixed(2)},${r.total.toFixed(2)}`)].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'axiomgrid_extracted_items.csv';
+    a.click();
+  });
+
+  document.getElementById('raw').value = SAMPLES.gst;
+  render();
+</script>
+</body>
+</html>
