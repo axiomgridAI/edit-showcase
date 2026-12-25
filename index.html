@@ -3,179 +3,70 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raghavendra V | Real Estate &amp; Short-Form Video Portfolio</title>
+  <title>AxiomGrid AI Labs — Interactive B2B Demos &amp; Prototypes</title>
   <style>
-    :root {
-      --bg: #08090a;
-      --surface: #0f1011;
-      --surface-2: #15171a;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hi: rgba(250, 204, 21, 0.35);
-      --text: #f3f4f6;
-      --muted: #9ca3af;
-      --accent: #facc15;
-      --green: #4ade80;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at 18% 0%, rgba(250, 204, 21, 0.07), transparent 42%), var(--bg);
-      color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 72px; }
-    header {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 40px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
-    .cta-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent); color: #08090a; font-weight: 700; font-size: 0.9rem;
-      padding: 9px 18px; border-radius: 8px; text-decoration: none;
-    }
-    .hero { margin-bottom: 36px; }
-    .eyebrow {
-      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em;
-      color: var(--accent); font-weight: 700; margin-bottom: 10px;
-    }
-    h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); letter-spacing: -0.03em; line-height: 1.12; margin-bottom: 12px; }
-    .lead { color: var(--muted); max-width: 660px; font-size: 1rem; }
-    .sec-title {
-      margin: 42px 0 18px; font-size: 0.84rem; text-transform: uppercase;
-      letter-spacing: 0.12em; color: var(--muted); font-weight: 700;
-    }
-    .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      overflow: hidden; display: flex; flex-direction: column;
-    }
-    .card.featured { border-color: var(--border-hi); }
-    .card.wide { grid-column: 1 / -1; }
-    .video-box {
-      position: relative; background: #000; aspect-ratio: 9 / 16; max-height: 520px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .card.wide .video-box { aspect-ratio: 16 / 9; max-height: 560px; }
-    video { width: 100%; height: 100%; object-fit: contain; background: #000; }
-    .card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; }
-    .meta { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; }
-    .card h2 { font-size: 1.18rem; letter-spacing: -0.015em; }
-    .card p { font-size: 0.92rem; color: var(--muted); }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
-    .tag {
-      font-size: 0.76rem; color: #e5e7eb; background: var(--surface-2);
-      border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px;
-    }
-    footer {
-      margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
-      color: var(--muted); font-size: 0.9rem;
-    }
+    :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --soft:#fff3eb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:'Segoe UI',system-ui,-apple-system,sans-serif; line-height:1.55; }
+    .bar { background:#0f172a; color:#fff; padding:12px 20px; font-size:0.86rem; }
+    .bar-in { max-width:1080px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+    .wrap { max-width:1080px; margin:0 auto; padding:42px 20px 72px; }
+    .pill { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:800; font-size:12px; padding:4px 12px; border-radius:999px; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:14px; }
+    h1 { font-size:clamp(2rem,4.5vw,2.9rem); letter-spacing:-0.03em; line-height:1.08; margin-bottom:12px; max-width:760px; }
+    .lead { color:var(--muted); max-width:660px; font-size:1.02rem; margin-bottom:28px; }
+    .cta-row { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:44px; }
+    .btn { background:var(--accent); color:#fff; padding:12px 22px; border-radius:999px; font-weight:800; font-size:0.9rem; text-decoration:none; }
+    .btn-sec { background:#fff; color:var(--ink); border:1.5px solid var(--border); padding:11px 20px; border-radius:999px; font-weight:800; font-size:0.9rem; text-decoration:none; }
+    .sec { font-size:0.82rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:var(--accent); margin:28px 0 14px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--accent); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; }
+    .card h2 { font-size:1.08rem; font-weight:800; }
+    .card p { font-size:0.87rem; color:var(--muted); flex:1; }
+    .go { font-size:0.82rem; font-weight:800; color:var(--accent); margin-top:4px; }
+    footer { margin-top:52px; padding-top:20px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; font-size:0.86rem; color:var(--muted); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand"><span class="dot"></span> Raghavendra V &mdash; Real Estate &amp; Motion Edits</div>
-      <a class="cta-btn" href="mailto:axiomgrid.ai@gmail.com?subject=Video%20Editing%20Inquiry">Book a Test Edit</a>
-    </header>
+  <header class="bar">
+    <div class="bar-in">
+      <span><strong>AxiomGrid AI Labs</strong> &bull; Live B2B Prototype &amp; Tool Showcase</span>
+      <div><a href="demos/">Free Tools Hub</a> &nbsp;|&nbsp; <a href="https://axiomgridai.github.io/">Main Studio Site →</a></div>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div class="eyebrow">Real Estate &amp; Short-Form Portfolio</div>
-      <h1>Architectural pacing. Clean color. Zero clutter.</h1>
-      <p class="lead">
-        Vertical 9:16 property walkthroughs, 16:9 cinematic listing tours, and high-retention investor Reels with warm architectural color grading, beat-synced transitions, and -14 LUFS sound design.
-      </p>
-    </section>
+  <main class="wrap">
+    <div class="pill">Working Proof Before Contracts</div>
+    <h1>Interactive B2B Tools &amp; Industry Prototypes</h1>
+    <p class="lead">Every tool below runs directly in your browser with zero login required. We build custom branded versions for manufacturing, logistics, healthcare, HVAC, and contracting teams — with live working proof upfront before payment.</p>
 
-    <div class="sec-title">Real Estate Showcase (Vertical &amp; Widescreen)</div>
-    <div class="grid">
-      <article class="card featured" id="luxury-walkthrough">
-        <div class="video-box">
-          <video controls playsinline preload="metadata" poster="assets/re_luxury_thumb.jpg">
-            <source src="assets/re_luxury_walkthrough_9x16.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="card-body">
-          <div class="meta">0:22 &bull; 9:16 Vertical Walkthrough</div>
-          <h2>The Lakeview Residence &mdash; Luxury Reel</h2>
-          <p>Fast architectural walkthrough cutting from neighborhood aerials to sunlit interiors with warm color grading, minimal lower-thirds, and beat-synced transitions.</p>
-          <div class="tags">
-            <span class="tag">9:16 Vertical Reel</span>
-            <span class="tag">Architectural Grading</span>
-            <span class="tag">Sound Design</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card featured" id="realestate-70-rule">
-        <div class="video-box">
-          <video controls playsinline preload="metadata" poster="assets/re_thumb.jpg">
-            <source src="assets/realestate_70_rule.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="card-body">
-          <div class="meta">0:31 &bull; Real Estate Investor Breakdown</div>
-          <h2>The 70% ARV Rule Breakdown</h2>
-          <p>Word-synced progressive deal calculator card, smooth karaoke highlights locked to spoken timestamps, and sidechain-ducked background groove.</p>
-          <div class="tags">
-            <span class="tag">Word-Synced Captions</span>
-            <span class="tag">Deal Math HUD</span>
-            <span class="tag">Audio Ducking</span>
-          </div>
-        </div>
-      </article>
-
-      <article class="card wide featured" id="estate-widescreen">
-        <div class="video-box">
-          <video controls playsinline preload="metadata" poster="assets/re_wide_thumb.jpg">
-            <source src="assets/re_widescreen_tour_16x9.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="card-body">
-          <div class="meta">0:18 &bull; 16:9 Widescreen Listing Showcase</div>
-          <h2>742 Cedar Ridge Estate &mdash; Architectural Tour</h2>
-          <p>Horizontal 1920&times;1080 property listing edit pairing interior-to-aerial visual flow, clean typography lower-thirds, and normalized -14 LUFS audio.</p>
-          <div class="tags">
-            <span class="tag">16:9 Full HD</span>
-            <span class="tag">Luxury Pacing</span>
-            <span class="tag">-14 LUFS Mastered</span>
-          </div>
-        </div>
-      </article>
+    <div class="cta-row">
+      <a class="btn" href="demos/">Explore All 6 Free Browser Tools →</a>
+      <a class="btn-sec" href="mailto:axiomgrid.ai@gmail.com?subject=Custom%20Prototype%20Request">Request a Custom Preview</a>
     </div>
 
-    <div class="sec-title">Commercial &amp; Motion Graphics</div>
+    <div class="sec">Live Operational Tools (Free to Test)</div>
     <div class="grid">
-      <article class="card" id="editorial-hud">
-        <div class="video-box">
-          <video controls playsinline preload="metadata" poster="assets/flagship_thumb.jpg">
-            <source src="assets/flagship_hud.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="card-body">
-          <div class="meta">0:29 &bull; Documentary &amp; Data Cut</div>
-          <h2>Telemetry &amp; Motion Explainer</h2>
-          <p>Multi-beat explanatory cut combining archival/stock visuals, animated KPI counters, chapter progress tracking, and crisp sound-designed transitions.</p>
-          <div class="tags">
-            <span class="tag">Motion Graphics</span>
-            <span class="tag">Animated Counters</span>
-            <span class="tag">SFX Sound Design</span>
-          </div>
-        </div>
-      </article>
+      <a class="card" href="demos/smart-tv-queue.html"><h2>Smart TV Queue Display</h2><p>Lobby TV + staff phone controller synced over Wi-Fi with soft audio chime.</p><div class="go">Launch Tool →</div></a>
+      <a class="card" href="demos/pdf-to-excel-workbench.html"><h2>Invoice &amp; BOQ → Excel (.CSV)</h2><p>Convert raw pasted PDF quote/bill text into structured line items locally.</p><div class="go">Launch Tool →</div></a>
+      <a class="card" href="demos/amc-invoice-tracker.html"><h2>AMC &amp; Overdue Reminder Portal</h2><p>Auto-flags overdue accounts with 1-click WhatsApp &amp; email reminders.</p><div class="go">Launch Tool →</div></a>
+      <a class="card" href="demos/proposal-pdf-builder.html"><h2>Instant Proposal PDF Builder</h2><p>Create multi-currency commercial quotes with payment milestones in 60 seconds.</p><div class="go">Launch Tool →</div></a>
+      <a class="card" href="demos/csv-cleaner.html"><h2>CSV Duplicate &amp; Format Cleaner</h2><p>Trim whitespace, drop blank rows, lowercase emails &amp; deduplicate spreadsheets.</p><div class="go">Launch Tool →</div></a>
+      <a class="card" href="demos/qr-asset-tags.html"><h2>Printable QR Asset Tags</h2><p>Generate A4-ready QR equipment &amp; compliance stickers for machines and IT assets.</p><div class="go">Launch Tool →</div></a>
+    </div>
+
+    <div class="sec">Selected Industry RFQ Prototypes (UK · AU · SG · India)</div>
+    <div class="grid">
+      <a class="card" href="previews/precision-pro-rfq.html"><h2>UK CNC &amp; Sheet Metal RFQ</h2><p>AS9100D CAD/spec quote intake replacing dead quote pages.</p><div class="go">Open Concept →</div></a>
+      <a class="card" href="previews/galxc-cooling-rfq.html"><h2>UK Industrial Chiller Triage</h2><p>Cooling capacity (kW) &amp; 24/7 breakdown routing portal.</p><div class="go">Open Concept →</div></a>
+      <a class="card" href="previews/lochm-logistics-rfq.html"><h2>Australia Freight &amp; Customs RFQ</h2><p>Clean Air/Sea/LCL/3PL lane &amp; CBM quote capture desk.</p><div class="go">Open Concept →</div></a>
+      <a class="card" href="previews/gae-geotech-rfq.html"><h2>Singapore Geotechnical Tender Portal</h2><p>Mobile-ready BCA CR15 borehole &amp; instrumentation scoping form.</p><div class="go">Open Concept →</div></a>
     </div>
 
     <footer>
-      <div>Ready for a 24h test edit? Send raw footage + reference style.</div>
-      <div><strong>axiomgrid.ai@gmail.com</strong> &bull; <a style="color:#facc15;text-decoration:none" href="https://github.com/axiomgridAI/lendloop" target="_blank" rel="noreferrer">GitHub Portfolio</a></div>
+      <span>© 2026 AxiomGrid AI Labs &bull; Working Proof-of-Concept Studio</span>
+      <span>axiomgrid.ai@gmail.com &bull; <a style="color:#ea580c;font-weight:700;text-decoration:none;" href="https://axiomgridai.github.io/">axiomgridai.github.io</a></span>
     </footer>
-  </div>
+  </main>
 </body>
 </html>
