@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Printable QR Asset &amp; Machine Tag Generator — AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.45; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .ctrl { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:grid; grid-template-columns:1fr 1fr 140px auto; gap:12px; align-items:end; }
+  @media (max-width:860px) { .ctrl { grid-template-columns:1fr 1fr; } }
+  label { font-size:0.76rem; font-weight:700; color:#334155; display:flex; flex-direction:column; gap:4px; }
+  input, textarea { padding:9px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; font-family:inherit; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+  .sheet { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:20px; display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+  .label-card { border:1.5px dashed #94a3b8; border-radius:10px; padding:14px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; page-break-inside:avoid; }
+  .label-card img { width:132px; height:132px; }
+  .co { font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); }
+  .id { font-size:1rem; font-weight:800; color:#0f172a; }
+  .desc { font-size:0.78rem; color:#475569; }
+  @media print {
+    .bar, .ctrl, .intro { display:none !important; }
+    body { background:#fff; }
+    .wrap { max-width:100%; padding:0; }
+    .sheet { border:none; padding:0; grid-template-columns:repeat(3,1fr); gap:10px; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; Printable QR Asset &amp; Machine Tag Sheet</span>
+    <a href="index.html">← All Free Tools</a>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1 style="font-size:1.85rem;font-weight:800;">Generate Printable QR Equipment &amp; Compliance Labels</h1>
+      <p style="color:#475569;">Ideal for CNC machines, HVAC units, laptops, fire extinguishers, and warehouse racks. Enter one asset per line (`ID | Name | Location/Link`) and hit Print Sheet.</p>
+    </div>
+
+    <section class="ctrl">
+      <label style="grid-column:span 2;">Assets (one per line: Asset ID | Label | Optional URL)
+        <textarea id="assets" rows="4">CNC-01 | 5-Axis Mill Bay A | https://axiomgridai.github.io/edit-showcase/demos/amc-invoice-tracker.html
+HVAC-04 | Roof Chiller Unit 4 | https://axiomgridai.github.io/
+IT-108 | Field Laptop Dell | https://axiomgridai.github.io/
+EXT-12 | CO2 Fire Extinguisher Bay 2 | https://axiomgridai.github.io/</textarea>
+      </label>
+      <label>Company Header
+        <input id="company" value="AxiomGrid Ops" />
+      </label>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="btn" id="genBtn">Generate Tags</button>
+        <button type="button" class="btn" style="background:#0f172a;" onclick="window.print()">Print A4 Sheet</button>
+      </div>
+    </section>
+
+    <section class="sheet" id="sheet"></section>
+  </main>
+<script>
+  function render() {
+    const co = document.getElementById('company').value.trim() || 'Asset Tag';
+    const lines = document.getElementById('assets').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    document.getElementById('sheet').innerHTML = lines.map(line => {
+      const [id, name, url] = line.split('|').map(s => (s || '').trim());
+      const payload = url || `${co} | ${id} | ${name || ''}`;
+      const qr = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(payload)}`;
+      return `<div class="label-card">
+        <div class="co">${co}</div>
+        <img src="${qr}" alt="QR ${id}" loading="lazy" />
+        <div class="id">${id || 'ASSET'}</div>
+        <div class="desc">${name || ''}</div>
+      </div>`;
+    }).join('');
+  }
+  document.getElementById('genBtn').addEventListener('click', render);
+  render();
+</script>
+</body>
+</html>

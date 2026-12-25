@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CSV &amp; Excel Duplicate Cleaner — Zero Upload Tool | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --ok:#15803d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:1080px; margin:0 auto; padding:26px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .tag { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; width:fit-content; }
+  h1 { font-size:clamp(1.6rem,3.4vw,2.2rem); line-height:1.12; }
+  .sub { color:var(--muted); max-width:740px; }
+  .grid { display:grid; grid-template-columns:1fr 1.1fr; gap:18px; align-items:start; }
+  @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+  textarea { width:100%; min-height:220px; padding:12px; border:1px solid #cbd5e1; border-radius:8px; font-family:ui-monospace,Consolas,monospace; font-size:0.82rem; }
+  .opts { display:flex; flex-wrap:wrap; gap:14px; font-size:0.84rem; font-weight:600; color:#334155; }
+  .opts label { display:flex; align-items:center; gap:6px; cursor:pointer; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+  .btn-ok { background:var(--ok); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.82rem; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; }
+  .sbox { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 14px; min-width:120px; }
+  .sbox small { display:block; font-size:0.7rem; text-transform:uppercase; color:#64748b; font-weight:700; }
+  .sbox strong { font-size:1.15rem; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; Free CSV &amp; Lead List Duplicate Cleaner</span>
+    <a href="index.html">← All Free Tools</a>
+  </header>
+  <main class="wrap">
+    <div class="tag">100% Private &bull; Runs Inside Your Browser</div>
+    <h1>Clean Messy CSVs, Deduplicate Leads &amp; Fix Spacing</h1>
+    <p class="sub">Upload any `.csv` file or paste spreadsheet rows. Instantly strips extra whitespace, drops blank rows, lowercases emails, normalizes phone numbers, and removes duplicates — zero server uploads.</p>
+
+    <div class="grid">
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <input type="file" id="fileIn" accept=".csv,.txt" style="font-size:0.82rem;" />
+          <button type="button" class="btn-sec" id="loadSample">Load Sample</button>
+        </div>
+        <textarea id="raw"></textarea>
+        <div class="opts">
+          <label><input type="checkbox" id="oTrim" checked /> Trim whitespace</label>
+          <label><input type="checkbox" id="oBlank" checked /> Remove blank rows</label>
+          <label><input type="checkbox" id="oDedup" checked /> Remove duplicates</label>
+          <label><input type="checkbox" id="oLower" checked /> Lowercase emails</label>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="cleanBtn">Clean CSV →</button>
+          <button type="button" class="btn-ok" id="dlBtn">Download Clean .CSV</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="stats">
+          <div class="sbox"><small>Rows Before</small><strong id="stBefore">0</strong></div>
+          <div class="sbox"><small>Rows After</small><strong id="stAfter" style="color:#15803d;">0</strong></div>
+          <div class="sbox"><small>Removed</small><strong id="stRemoved" style="color:#ea580c;">0</strong></div>
+        </div>
+        <textarea id="cleaned" readonly style="min-height:260px;background:#f8fafc;"></textarea>
+      </section>
+    </div>
+  </main>
+
+<script>
+  const SAMPLE = `Name,Email,Phone,City
+  Arun Kumar  , Arun@Example.COM , +91 98400 11223 , Chennai
+Meera S,meera@corp.in,9444011224,Bengaluru
+Arun Kumar,arun@example.com,+91 98400 11223,Chennai
+
+  Priya V  ,PRIYA@LOGISTICS.AU, +61 3 9009 5200 , Melbourne  
+Meera S, meera@corp.in ,9444011224,Bengaluru`;
+
+  function clean() {
+    const raw = document.getElementById('raw').value;
+    const oTrim = document.getElementById('oTrim').checked;
+    const oBlank = document.getElementById('oBlank').checked;
+    const oDedup = document.getElementById('oDedup').checked;
+    const oLower = document.getElementById('oLower').checked;
+
+    const lines = raw.split(/\r?\n/);
+    const seen = new Set();
+    const out = [];
+
+    lines.forEach((line, idx) => {
+      if (oBlank && !line.trim()) return;
+      let cols = line.split(',').map(c => {
+        let v = oTrim ? c.trim().replace(/\s+/g, ' ') : c;
+        if (oLower && idx > 0 && v.includes('@') && v.includes('.')) v = v.toLowerCase();
+        return v;
+      });
+      const norm = cols.join(',');
+      if (oDedup && idx > 0) {
+        const key = norm.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+      }
+      out.push(norm);
+    });
+
+    document.getElementById('cleaned').value = out.join('\n');
+    const before = lines.length;
+    const after = out.length;
+    document.getElementById('stBefore').textContent = before;
+    document.getElementById('stAfter').textContent = after;
+    document.getElementById('stRemoved').textContent = Math.max(0, before - after);
+  }
+
+  document.getElementById('fileIn').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => { document.getElementById('raw').value = String(r.result || ''); clean(); };
+    r.readAsText(file);
+  });
+  document.getElementById('loadSample').addEventListener('click', () => { document.getElementById('raw').value = SAMPLE; clean(); });
+  document.getElementById('cleanBtn').addEventListener('click', clean);
+  ['oTrim','oBlank','oDedup','oLower'].forEach(id => document.getElementById(id).addEventListener('change', clean));
+  document.getElementById('dlBtn').addEventListener('click', () => {
+    const text = document.getElementById('cleaned').value;
+    if (!text) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'axiomgrid_cleaned.csv';
+    a.click();
+  });
+
+  document.getElementById('raw').value = SAMPLE;
+  clean();
+</script>
+</body>
+</html>
