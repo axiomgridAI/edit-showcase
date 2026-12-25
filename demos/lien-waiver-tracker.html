@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sub-Contractor Compliance &amp; Payment Release Tracker | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .tag { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; width:fit-content; }
+  h1 { font-size:clamp(1.6rem,3.4vw,2.2rem); line-height:1.12; }
+  .sub { color:var(--muted); max-width:740px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
+  .kbox { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .kbox small { display:block; font-size:0.72rem; color:#64748b; text-transform:uppercase; font-weight:700; }
+  .kbox strong { font-size:1.35rem; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+  .form-row { display:grid; grid-template-columns:1.2fr 1fr 0.7fr 1fr auto; gap:8px; align-items:end; }
+  @media (max-width:860px) { .form-row { grid-template-columns:1fr 1fr; } }
+  label { font-size:0.75rem; font-weight:700; color:#334155; display:flex; flex-direction:column; gap:4px; }
+  input { padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:9px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.84rem; text-decoration:none; display:inline-block; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:6px 10px; border-radius:6px; font-weight:700; cursor:pointer; font-size:0.76rem; text-decoration:none; }
+  table { width:100%; border-collapse:collapse; font-size:0.85rem; }
+  th { background:#fff3eb; color:#9a3412; text-align:left; padding:10px; border-bottom:1px solid var(--border); font-size:0.73rem; text-transform:uppercase; }
+  td { padding:10px; border-bottom:1px solid #e2e8f0; }
+  .pill { display:inline-block; padding:3px 8px; border-radius:999px; font-size:0.72rem; font-weight:800; }
+  .p-bad { background:#fee2e2; color:var(--bad); }
+  .p-ok { background:#dcfce7; color:var(--ok); }
+  input[type="checkbox"] { width:16px; height:16px; cursor:pointer; accent-color:#ea580c; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; Sub-Contractor Compliance &amp; Waiver Vault</span>
+    <a href="index.html">← All Free Tools</a>
+  </header>
+  <main class="wrap">
+    <div class="tag">Built for Contractors, GCs &amp; Freight Brokers</div>
+    <h1>Hold Payouts Until Every Waiver &amp; Insurance Doc Is Verified</h1>
+    <p class="sub">Never miss a signed lien waiver, GST invoice, or Certificate of Insurance (COI) before releasing vendor payments. Check off items to unlock payment-ready status automatically — 100% local browser storage.</p>
+
+    <section class="kpis">
+      <div class="kbox"><small>Total Vendors</small><strong id="kTotal">0</strong></div>
+      <div class="kbox"><small>Cleared to Pay</small><strong id="kReady" style="color:#15803d;">0</strong></div>
+      <div class="kbox"><small>Held (Missing Docs)</small><strong id="kHeld" style="color:#b91c1c;">0</strong></div>
+      <div class="kbox"><small>Total Pending Payout</small><strong id="kAmt">$0</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="form-row">
+        <label>Sub-Contractor / Vendor<input id="vName" placeholder="Apex Electrical LLC" /></label>
+        <label>Trade / Project Ref<input id="vTrade" placeholder="HVAC Fit-Out · Tower B" /></label>
+        <label>Amount ($)<input id="vAmt" type="number" min="0" placeholder="4500" /></label>
+        <label>Contact Email<input id="vEmail" placeholder="billing@vendor.com" /></label>
+        <button type="button" class="btn" id="addBtn">+ Add Vendor</button>
+      </div>
+    </section>
+
+    <section class="panel" style="overflow-x:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong style="font-size:0.9rem;">Compliance Checklist</strong>
+        <button type="button" class="btn-sec" id="exportBtn">Export CSV</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Vendor &amp; Project</th>
+            <th>Amount</th>
+            <th>Invoice</th>
+            <th>Signed Waiver</th>
+            <th>COI / Insurance</th>
+            <th>Status</th>
+            <th>Chase Missing</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </section>
+  </main>
+<script>
+  const KEY = 'axiomgrid_lien_vault_v1';
+  const DEFAULTS = [
+    { id:1, name:'Midwest Ductworks LLC', trade:'HVAC Ducting · Unit 4', amt:8200, email:'ap@midwestduct.example', inv:true, waiver:false, coi:true },
+    { id:2, name:'IronLine Welding Co.', trade:'Structural Frame · Bay 2', amt:5400, email:'billing@ironline.example', inv:true, waiver:true, coi:true },
+    { id:3, name:'Beacon Logistics Group', trade:'Site Freight · Load #412', amt:3150, email:'docs@beaconlog.example', inv:true, waiver:false, coi:false },
+    { id:4, name:'ClearView Glazing Ltd', trade:'Partition Glass · Floor 3', amt:6700, email:'accounts@clearview.example', inv:true, waiver:true, coi:true }
+  ];
+  let rows = load();
+  function load() {
+    try { const r = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(r) && r.length ? r : DEFAULTS.slice(); }
+    catch { return DEFAULTS.slice(); }
+  }
+  function save() { localStorage.setItem(KEY, JSON.stringify(rows)); render(); }
+  window.toggleDoc = (id, key) => { rows = rows.map(r => r.id === id ? { ...r, [key]: !r[key] } : r); save(); };
+  function render() {
+    let ready = 0, held = 0, totalAmt = 0;
+    document.getElementById('tbody').innerHTML = rows.map(r => {
+      const ok = r.inv && r.waiver && r.coi;
+      if (ok) ready++; else held++;
+      totalAmt += Number(r.amt || 0);
+      const missing = [];
+      if (!r.inv) missing.push('Invoice');
+      if (!r.waiver) missing.push('Signed Lien Waiver');
+      if (!r.coi) missing.push('Valid COI / Insurance');
+      const body = `Hi ${r.name} team,\n\nBefore we release payment of $${Number(r.amt).toLocaleString()} for ${r.trade}, please reply with the following missing compliance document(s):\n- ${missing.join('\n- ')}\n\nThank you!`;
+      const mail = `mailto:${r.email}?subject=${encodeURIComponent('Missing Compliance Docs: ' + r.trade)}&body=${encodeURIComponent(body)}`;
+      return `<tr>
+        <td><strong>${r.name}</strong><br/><span style="font-size:0.78rem;color:#64748b;">${r.trade}</span></td>
+        <td><strong>$${Number(r.amt).toLocaleString()}</strong></td>
+        <td><input type="checkbox" ${r.inv?'checked':''} onchange="toggleDoc(${r.id},'inv')" /></td>
+        <td><input type="checkbox" ${r.waiver?'checked':''} onchange="toggleDoc(${r.id},'waiver')" /></td>
+        <td><input type="checkbox" ${r.coi?'checked':''} onchange="toggleDoc(${r.id},'coi')" /></td>
+        <td>${ok ? '<span class="pill p-ok">Cleared to Pay</span>' : '<span class="pill p-bad">Hold ('+missing.length+' missing)</span>'}</td>
+        <td>${ok ? '<span style="color:#15803d;font-size:0.78rem;font-weight:700;">Ready</span>' : '<a class="btn-sec" href="'+mail+'">Email Request</a>'}</td>
+      </tr>`;
+    }).join('');
+    document.getElementById('kTotal').textContent = rows.length;
+    document.getElementById('kReady').textContent = ready;
+    document.getElementById('kHeld').textContent = held;
+    document.getElementById('kAmt').textContent = '$' + totalAmt.toLocaleString();
+  }
+  document.getElementById('addBtn').addEventListener('click', () => {
+    const name = document.getElementById('vName').value.trim();
+    if (!name) return;
+    rows.unshift({ id: Date.now(), name, trade: document.getElementById('vTrade').value.trim() || 'Contract Work', amt: Number(document.getElementById('vAmt').value) || 0, email: document.getElementById('vEmail').value.trim(), inv: false, waiver: false, coi: false });
+    document.getElementById('vName').value = '';
+    document.getElementById('vTrade').value = '';
+    document.getElementById('vAmt').value = '';
+    save();
+  });
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const csv = ['Vendor,Project,Amount,Invoice,Waiver,COI,Status', ...rows.map(r => `"${r.name}","${r.trade}",${r.amt},${r.inv},${r.waiver},${r.coi},${(r.inv&&r.waiver&&r.coi)?'Ready':'Hold'}`)].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+    a.download = 'axiomgrid_compliance_vault.csv';
+    a.click();
+  });
+  render();
+</script>
+</body>
+</html>

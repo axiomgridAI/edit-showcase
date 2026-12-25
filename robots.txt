@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://axiomgridai.github.io/edit-showcase/sitemap.xml
