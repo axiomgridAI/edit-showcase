@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Instant B2B Quote &amp; Proposal PDF Builder — Live Demo | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --soft:#fff3eb; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .layout { max-width:1160px; margin:24px auto; padding:0 20px 48px; display:grid; grid-template-columns:360px 1fr; gap:20px; align-items:start; }
+  @media (max-width:920px) { .layout { grid-template-columns:1fr; } }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; display:flex; flex-direction:column; gap:11px; }
+  .panel h2 { font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); }
+  label { font-size:0.76rem; font-weight:700; color:#334155; display:flex; flex-direction:column; gap:4px; }
+  input, select, textarea { padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.86rem; font-family:inherit; background:#fff; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .item-ed { display:grid; grid-template-columns:1fr 58px 82px 28px; gap:6px; align-items:center; }
+  .rm { background:#fee2e2; color:#991b1b; border:none; border-radius:6px; height:32px; cursor:pointer; font-weight:700; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:10px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.82rem; }
+
+  .doc { background:#fff; border:1px solid var(--border); border-radius:12px; padding:38px 42px; display:flex; flex-direction:column; gap:20px; min-height:760px; }
+  .d-head { display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid var(--accent); padding-bottom:16px; }
+  .d-head h1 { font-size:1.55rem; font-weight:800; }
+  .d-meta { text-align:right; font-size:0.84rem; color:var(--muted); }
+  .d-meta strong { color:var(--ink); font-size:1rem; display:block; }
+  .block-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; font-size:0.88rem; }
+  .block-grid strong { display:block; font-size:0.73rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin-bottom:4px; }
+  table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+  th { background:var(--soft); color:#9a3412; text-align:left; padding:10px 12px; border-bottom:1px solid var(--border); font-size:0.74rem; text-transform:uppercase; }
+  th.num, td.num { text-align:right; }
+  td { padding:10px 12px; border-bottom:1px solid #e2e8f0; }
+  .totals { margin-left:auto; width:270px; display:flex; flex-direction:column; gap:6px; font-size:0.9rem; }
+  .tline { display:flex; justify-content:space-between; }
+  .tgrand { font-size:1.15rem; font-weight:800; border-top:2px solid #0f172a; padding-top:8px; margin-top:4px; }
+  .terms { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:14px 16px; font-size:0.83rem; color:#334155; }
+  .terms strong { display:block; color:var(--ink); margin-bottom:4px; }
+  .sig { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:auto; padding-top:26px; font-size:0.82rem; color:#475569; }
+  .sig div { border-top:1px solid #94a3b8; padding-top:6px; }
+
+  @media print {
+    .bar, .panel { display:none !important; }
+    body { background:#fff; }
+    .layout { display:block; margin:0; padding:0; max-width:100%; }
+    .doc { border:none; border-radius:0; padding:0; min-height:auto; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; Instant B2B Quote &amp; Proposal PDF Builder</span>
+    <a href="https://axiomgridai.github.io/">axiomgridai.github.io</a>
+  </header>
+  <div class="layout">
+    <aside class="panel">
+      <h2>Proposal Details</h2>
+      <label>Your Company Name<input id="seller" value="Apex Industrial Services" /></label>
+      <div class="row2">
+        <label>Quote Ref #<input id="ref" value="QT-2026-108" /></label>
+        <label>Currency
+          <select id="cur">
+            <option value="₹">INR (₹)</option>
+            <option value="£">GBP (£)</option>
+            <option value="$">USD ($)</option>
+            <option value="A$">AUD (A$)</option>
+            <option value="S$">SGD (S$)</option>
+          </select>
+        </label>
+      </div>
+      <div class="row2">
+        <label>Valid For (Days)<input id="valid" type="number" value="14" /></label>
+        <label>Tax (%)<input id="taxPct" type="number" value="18" /></label>
+      </div>
+      <label>Prepared For (Client)<input id="client" value="Metro Cold Storage Pvt Ltd" /></label>
+      <label>Project Summary<textarea id="summary" rows="2">Supply, installation, and commissioning of automated temperature alert dashboard and chiller maintenance schedule.</textarea></label>
+      <label>Scope Items</label>
+      <div id="edItems"></div>
+      <button type="button" class="btn-sec" id="addBtn">+ Add Scope Item</button>
+      <label>Payment Milestones &amp; Terms<textarea id="terms" rows="3">• 50% advance on work order confirmation
+• 50% upon live testing & handover
+• Warranty / support: 30 days included</textarea></label>
+      <button type="button" class="btn" onclick="window.print()">Download Proposal PDF</button>
+    </aside>
+
+    <main class="doc">
+      <div class="d-head">
+        <div>
+          <h1 id="vSeller">Apex Industrial Services</h1>
+          <div style="font-size:0.84rem;color:#64748b;">Commercial Project Proposal &amp; Estimate</div>
+        </div>
+        <div class="d-meta">
+          <strong id="vRef">QT-2026-108</strong>
+          <div id="vDate"></div>
+          <div id="vValid"></div>
+        </div>
+      </div>
+
+      <div class="block-grid">
+        <div><strong>Prepared For</strong><div id="vClient" style="font-size:1rem;font-weight:700;"></div></div>
+        <div><strong>Executive Summary</strong><div id="vSummary" style="color:#475569;"></div></div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Scope Item</th><th class="num" style="width:70px;">Qty</th><th class="num" style="width:120px;">Unit Price</th><th class="num" style="width:120px;">Total</th></tr>
+        </thead>
+        <tbody id="vRows"></tbody>
+      </table>
+
+      <div class="totals">
+        <div class="tline"><span>Subtotal</span><span id="vSub"></span></div>
+        <div class="tline"><span id="vTaxLbl">Tax</span><span id="vTax"></span></div>
+        <div class="tline tgrand"><span>Estimated Total</span><span id="vGrand"></span></div>
+      </div>
+
+      <div class="terms">
+        <strong>Payment Milestones &amp; Acceptance Terms</strong>
+        <div id="vTerms" style="white-space:pre-line;"></div>
+      </div>
+
+      <div class="sig">
+        <div>Prepared By (Authorized Signatory)</div>
+        <div>Client Acceptance &amp; Date</div>
+      </div>
+    </main>
+  </div>
+<script>
+  const items = [
+    { d: 'Site Survey & System Specification', q: 1, r: 4500 },
+    { d: 'Custom Web Portal Setup & Deployment', q: 1, r: 12000 },
+    { d: 'Staff Walkthrough & Handover Notes', q: 1, r: 2500 },
+  ];
+  const $ = id => document.getElementById(id);
+  const f = (n, s) => s + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function buildEditor() {
+    $('edItems').innerHTML = items.map((it, i) => `
+      <div class="item-ed">
+        <input value="${it.d.replace(/"/g,'&quot;')}" data-i="${i}" data-k="d" />
+        <input type="number" min="1" value="${it.q}" data-i="${i}" data-k="q" />
+        <input type="number" min="0" value="${it.r}" data-i="${i}" data-k="r" />
+        <button type="button" class="rm" data-rm="${i}">×</button>
+      </div>`).join('');
+    $('edItems').querySelectorAll('input').forEach(el => el.addEventListener('input', e => {
+      const i = Number(e.target.dataset.i), k = e.target.dataset.k;
+      items[i][k] = k === 'd' ? e.target.value : Number(e.target.value);
+      sync();
+    }));
+    $('edItems').querySelectorAll('button[data-rm]').forEach(el => el.addEventListener('click', e => {
+      if (items.length > 1) { items.splice(Number(e.target.dataset.rm), 1); buildEditor(); sync(); }
+    }));
+  }
+
+  function sync() {
+    const s = $('cur').value;
+    $('vSeller').textContent = $('seller').value;
+    $('vRef').textContent = $('ref').value;
+    $('vDate').textContent = 'Issued: ' + new Date().toISOString().slice(0,10);
+    $('vValid').textContent = 'Valid for ' + ($('valid').value || 14) + ' days';
+    $('vClient').textContent = $('client').value;
+    $('vSummary').textContent = $('summary').value;
+    $('vTerms').textContent = $('terms').value;
+    let sub = 0;
+    $('vRows').innerHTML = items.map(it => {
+      const t = (it.q || 0) * (it.r || 0); sub += t;
+      return `<tr><td>${it.d}</td><td class="num">${it.q}</td><td class="num">${f(it.r, s)}</td><td class="num">${f(t, s)}</td></tr>`;
+    }).join('');
+    const tp = Number($('taxPct').value) || 0;
+    const tax = sub * (tp / 100);
+    $('vTaxLbl').textContent = `Tax (${tp}%)`;
+    $('vSub').textContent = f(sub, s);
+    $('vTax').textContent = f(tax, s);
+    $('vGrand').textContent = f(sub + tax, s);
+  }
+
+  $('addBtn').addEventListener('click', () => { items.push({ d: 'Additional Deliverable', q: 1, r: 0 }); buildEditor(); sync(); });
+  ['seller','ref','cur','valid','taxPct','client','summary','terms'].forEach(id => $(id).addEventListener('input', sync));
+  buildEditor(); sync();
+</script>
+</body>
+</html>
