@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tender &amp; RFP Compliance Checklist Builder | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --ok:#15803d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:960px; margin:0 auto; padding:26px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .tag { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; width:fit-content; }
+  h1 { font-size:clamp(1.6rem,3.4vw,2.2rem); line-height:1.12; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+  .prog { background:#f1f5f9; height:12px; border-radius:999px; overflow:hidden; }
+  .prog-fill { background:var(--ok); height:100%; transition:width .2s; }
+  .item { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; }
+  .item label { display:flex; align-items:center; gap:10px; cursor:pointer; font-size:0.9rem; font-weight:600; flex:1; }
+  input[type="checkbox"] { width:17px; height:17px; accent-color:#ea580c; }
+  .add-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .add-row input { flex:1; min-width:220px; padding:9px 11px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.88rem; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:9px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.86rem; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.82rem; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; Tender &amp; RFP Compliance Checklist</span>
+    <a href="index.html">← All Free Tools</a>
+  </header>
+  <main class="wrap">
+    <div class="tag">Built for Civil, MEP, Geotechnical &amp; IT Bidders</div>
+    <h1>Never Submit an Incomplete Tender or RFP Package</h1>
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong id="pctTxt" style="font-size:1rem;">0% Complete</strong>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn-sec" id="exportBtn">Export Summary (.TXT)</button>
+          <button type="button" class="btn-sec" id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <div class="prog"><div class="prog-fill" id="progFill" style="width:0%;"></div></div>
+      <div class="add-row">
+        <input id="newItem" placeholder="Add custom tender requirement (e.g. Performance Bond Letter)..." />
+        <button type="button" class="btn" id="addBtn">+ Add Requirement</button>
+      </div>
+      <div id="list" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
+  </main>
+<script>
+  const KEY = 'axiomgrid_tender_chk_v1';
+  const DEFAULTS = [
+    { id:1, t:'Company Registration / Incorporation Certificate', done:true },
+    { id:2, t:'ISO / BCA / Safety Accreditation Certificates (Current)', done:false },
+    { id:3, t:'Signed Technical Proposal & Scope Compliance Matrix', done:false },
+    { id:4, t:'Priced BOQ / Commercial Schedule (Excel + Signed PDF)', done:false },
+    { id:5, t:'Public Liability & Workers Compensation Insurance (COI)', done:false },
+    { id:6, t:'Past 3 Comparable Project Reference Letters', done:false },
+    { id:7, t:'Tax Clearance / GST Registration Certificate', done:true },
+    { id:8, t:'Project Timeline, Staffing Chart & Method Statement', done:false }
+  ];
+  let items = load();
+  function load() { try { const r = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(r)&&r.length?r:DEFAULTS.slice(); } catch { return DEFAULTS.slice(); } }
+  function save() { localStorage.setItem(KEY, JSON.stringify(items)); render(); }
+  window.tog = id => { items = items.map(x => x.id===id ? { ...x, done:!x.done } : x); save(); };
+  window.del = id => { items = items.filter(x => x.id!==id); save(); };
+  function render() {
+    const done = items.filter(x => x.done).length;
+    const pct = items.length ? Math.round((done/items.length)*100) : 0;
+    document.getElementById('pctTxt').textContent = `${pct}% Complete (${done}/${items.length} verified)`;
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('list').innerHTML = items.map(x => `
+      <div class="item">
+        <label><input type="checkbox" ${x.done?'checked':''} onchange="tog(${x.id})" /><span style="${x.done?'text-decoration:line-through;color:#64748b;':''}">${x.t}</span></label>
+        <button type="button" class="btn-sec" onclick="del(${x.id})">×</button>
+      </div>`).join('');
+  }
+  document.getElementById('addBtn').addEventListener('click', () => {
+    const v = document.getElementById('newItem').value.trim();
+    if (!v) return;
+    items.push({ id:Date.now(), t:v, done:false });
+    document.getElementById('newItem').value = '';
+    save();
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => { items = DEFAULTS.slice(); save(); });
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const txt = ['Tender / RFP Compliance Summary', ...items.map(x => `[${x.done?'X':' '}] ${x.t}`)].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type:'text/plain' }));
+    a.download = 'tender_checklist.txt'; a.click();
+  });
+  render();
+</script>
+</body>
+</html>
