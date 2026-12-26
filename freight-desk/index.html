@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FreightDesk Lite — Load Board, Margin &amp; Carrier Compliance | AxiomGrid AI Labs</title>
+<style>
+  :root {
+    --bg:#f4f7fb; --panel:#ffffff; --ink:#0f172a; --muted:#475569; --border:#dbe4f0;
+    --accent:#0f4c81; --accent2:#ea580c; --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; }
+  .sidebar { width:240px; background:#0f172a; color:#cbd5e1; padding:22px 16px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+  .brand { color:#fff; font-weight:800; font-size:1.12rem; padding:0 10px 18px; border-bottom:1px solid #1e293b; margin-bottom:10px; }
+  .brand span { color:#38bdf8; }
+  .nav-btn { background:transparent; border:none; color:#cbd5e1; text-align:left; padding:10px 12px; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .nav-btn:hover { background:#1e293b; color:#fff; }
+  .nav-btn.active { background:var(--accent); color:#fff; }
+  .badge { font-size:0.7rem; padding:2px 7px; border-radius:999px; background:rgba(255,255,255,0.18); color:#fff; font-weight:700; }
+  .side-foot { margin-top:auto; padding-top:16px; border-top:1px solid #1e293b; font-size:0.75rem; color:#94a3b8; line-height:1.5; }
+  .side-foot a { color:#7dd3fc; text-decoration:none; font-weight:700; }
+
+  .main { flex:1; padding:26px 28px 56px; overflow-x:hidden; max-width:1220px; }
+  @media (max-width:860px) {
+    body { flex-direction:column; }
+    .sidebar { width:100%; flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px; padding:12px 14px; }
+    .brand { border-bottom:none; margin-bottom:0; padding:0 10px 0 0; }
+    .side-foot { display:none; }
+    .main { padding:18px 16px 40px; }
+  }
+
+  .hdr { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+  .hdr h1 { font-size:1.55rem; font-weight:800; letter-spacing:-0.02em; }
+  .hdr p { color:var(--muted); font-size:0.88rem; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:9px 15px; border-radius:8px; font-weight:700; font-size:0.84rem; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn:hover { background:#0c3b64; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:7px 12px; border-radius:7px; font-weight:700; font-size:0.78rem; cursor:pointer; text-decoration:none; display:inline-block; }
+
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:20px; }
+  .kbox { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .kbox small { display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748b; letter-spacing:0.05em; }
+  .kbox strong { font-size:1.55rem; display:block; margin-top:4px; }
+  .kbox span { font-size:0.76rem; color:var(--muted); }
+
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+  .card h2 { font-size:0.95rem; font-weight:800; margin-bottom:12px; }
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; align-items:end; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:0.74rem; font-weight:700; color:#334155; }
+  input, select, textarea { padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem; background:#fff; font-family:inherit; }
+  textarea { width:100%; min-height:130px; font-family:ui-monospace,Consolas,monospace; }
+
+  table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+  th { background:#eff6ff; color:#1e3a8a; text-align:left; padding:10px; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; border-bottom:1px solid var(--border); }
+  td { padding:10px; border-bottom:1px solid #e2e8f0; vertical-align:middle; }
+  .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:800; }
+  .p-book { background:#e0f2fe; color:#0369a1; }
+  .p-tran { background:#fef3c7; color:var(--warn); }
+  .p-hold { background:#fee2e2; color:var(--bad); }
+  .p-del  { background:#dcfce7; color:var(--ok); }
+  .bar-row { display:grid; grid-template-columns:130px 1fr 48px; gap:10px; align-items:center; margin-bottom:10px; font-size:0.84rem; font-weight:600; }
+  .bar-track { background:#f1f5f9; height:12px; border-radius:999px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:999px; }
+  input[type="checkbox"] { width:16px; height:16px; accent-color:#0f4c81; cursor:pointer; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Freight<span>Desk</span> Lite</div>
+    <button class="nav-btn active" data-tab="overview">Overview</button>
+    <button class="nav-btn" data-tab="loads">Load Board <span class="badge" id="bLoads">0</span></button>
+    <button class="nav-btn" data-tab="parser">Rate Conf → Load</button>
+    <button class="nav-btn" data-tab="carriers">Carrier Quick-Pay <span class="badge" id="bHold">0</span></button>
+    <div class="side-foot">
+      Local browser demo<br/>
+      (100% private storage)<br/>
+      <a href="../index.html">← AxiomGrid Hub</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="tab-overview">
+      <div class="hdr">
+        <div>
+          <h1>Freight Brokerage &amp; Customs Overview</h1>
+          <p>Track shipment margins, parse rate confirmations, and gate carrier quick-pay eligibility in one place.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-sec" id="exportCsv">Export Loads CSV</button>
+          <button class="btn-sec" id="resetBtn">Reset Demo</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kbox"><small>Active Shipments</small><strong id="kActive">0</strong><span>Booked / Transit / Hold</span></div>
+        <div class="kbox"><small>Total Sell Revenue</small><strong id="kRev">$0</strong><span>Gross lane billing</span></div>
+        <div class="kbox"><small>Gross Margin</small><strong id="kMargin" style="color:#15803d;">$0</strong><span id="kMarginPct">0% avg margin</span></div>
+        <div class="kbox"><small>Quick-Pay Blocked</small><strong id="kBlocked" style="color:#b91c1c;">0</strong><span>Missing COI or POD</span></div>
+      </div>
+
+      <div class="card">
+        <h2>Shipment Status Breakdown</h2>
+        <div id="bars"></div>
+      </div>
+    </section>
+
+    <section id="tab-loads" class="hidden">
+      <div class="hdr">
+        <div><h1>Load &amp; Margin Board</h1><p>Log buy vs. sell rates to calculate instant profit per container or lane.</p></div>
+      </div>
+      <div class="card">
+        <h2>Add Shipment</h2>
+        <div class="form-grid">
+          <label>Origin (POL)<input id="lPol" placeholder="Shanghai" /></label>
+          <label>Destination (POD)<input id="lPod" placeholder="Melbourne" /></label>
+          <label>Mode<select id="lMode"><option>Ocean FCL</option><option>Ocean LCL</option><option>Air Cargo</option><option>Road LTL</option></select></label>
+          <label>Carrier<input id="lCarrier" placeholder="Maersk / Regional" /></label>
+          <label>Buy Rate ($)<input id="lBuy" type="number" value="2100" /></label>
+          <label>Sell Rate ($)<input id="lSell" type="number" value="2650" /></label>
+          <button class="btn" id="addLoad">+ Book Load</button>
+        </div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Ref &amp; Lane</th><th>Mode / Carrier</th><th>Buy</th><th>Sell</th><th>Margin</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="loadsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-parser" class="hidden">
+      <div class="hdr">
+        <div><h1>Rate Confirmation → Load Sheet Parser</h1><p>Paste raw rate-conf or booking email text to auto-populate the Load Board locally.</p></div>
+      </div>
+      <div class="card" style="display:flex;flex-direction:column;gap:12px;">
+        <textarea id="rawConf">Origin: Ningbo (CNNGB)
+Destination: Toronto (CATOR)
+Mode: Ocean LCL
+Carrier: COSCO Shipping
+Buy: 1450
+Sell: 1920</textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <button class="btn" id="importConf">Parse &amp; Import to Load Board →</button>
+          <span id="parseMsg" style="font-size:0.84rem;color:#15803d;font-weight:700;"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-carriers" class="hidden">
+      <div class="hdr">
+        <div><h1>Carrier Compliance &amp; Quick-Pay Gate</h1><p>Verify COI insurance, Authority status, and signed POD before releasing early carrier payouts.</p></div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Load &amp; Carrier</th><th>Buy Amount</th><th>COI Active</th><th>Authority OK</th><th>Signed POD</th><th>Quick-Pay</th></tr></thead>
+          <tbody id="carrierBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const STORE = 'axiomgrid_freightdesk_v1';
+  const SEED = [
+    { id:8041, pol:'Shanghai', pod:'Melbourne', mode:'Ocean FCL', carrier:'MSC Australia', buy:2450, sell:3100, status:'In Transit', coi:true, auth:true, podDoc:false },
+    { id:8042, pol:'Chennai', pod:'Rotterdam', mode:'Ocean LCL', carrier:'Hapag-Lloyd', buy:1180, sell:1590, status:'Customs Hold', coi:true, auth:true, podDoc:false },
+    { id:8043, pol:'Chicago', pod:'Toronto', mode:'Road LTL', carrier:'NorthStar Freight', buy:820, sell:1090, status:'Delivered', coi:true, auth:true, podDoc:true },
+    { id:8044, pol:'Singapore', pod:'Auckland', mode:'Air Cargo', carrier:'SIA Cargo', buy:1940, sell:2480, status:'Booked', coi:true, auth:false, podDoc:false }
+  ];
+  let loads = load();
+  function load() { try { const r = JSON.parse(localStorage.getItem(STORE)); return Array.isArray(r)&&r.length?r:structuredClone(SEED); } catch { return structuredClone(SEED); } }
+  function save() { localStorage.setItem(STORE, JSON.stringify(loads)); render(); }
+  const usd = n => '$' + Number(n || 0).toLocaleString('en-US');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['overview','loads','parser','carriers'].forEach(t => document.getElementById('tab-'+t).classList.toggle('hidden', t !== btn.dataset.tab));
+    });
+  });
+
+  window.cycleLoad = id => {
+    const seq = ['Booked','In Transit','Customs Hold','Delivered'];
+    loads = loads.map(l => l.id === id ? { ...l, status: seq[(seq.indexOf(l.status)+1)%seq.length] } : l);
+    save();
+  };
+  window.togC = (id, k) => {
+    loads = loads.map(l => l.id === id ? { ...l, [k]: !l[k] } : l);
+    save();
+  };
+
+  function render() {
+    const active = loads.filter(l => l.status !== 'Delivered').length;
+    const rev = loads.reduce((s,l)=>s+Number(l.sell||0),0);
+    const buy = loads.reduce((s,l)=>s+Number(l.buy||0),0);
+    const margin = rev - buy;
+    const pct = rev ? Math.round((margin/rev)*100) : 0;
+    const blocked = loads.filter(l => !(l.coi && l.auth && l.podDoc)).length;
+
+    document.getElementById('bLoads').textContent = active;
+    document.getElementById('bHold').textContent = blocked;
+    document.getElementById('kActive').textContent = active;
+    document.getElementById('kRev').textContent = usd(rev);
+    document.getElementById('kMargin').textContent = usd(margin);
+    document.getElementById('kMarginPct').textContent = `${pct}% avg margin`;
+    document.getElementById('kBlocked').textContent = blocked;
+
+    const sts = [{k:'Booked',c:'#0284c7'},{k:'In Transit',c:'#d97706'},{k:'Customs Hold',c:'#dc2626'},{k:'Delivered',c:'#16a34a'}];
+    const tot = Math.max(1, loads.length);
+    document.getElementById('bars').innerHTML = sts.map(s => {
+      const cnt = loads.filter(l => l.status === s.k).length;
+      return `<div class="bar-row"><span>${s.k}</span><div class="bar-track"><div class="bar-fill" style="width:${(cnt/tot)*100}%;background:${s.c};"></div></div><span>${cnt}</span></div>`;
+    }).join('');
+
+    const cls = s => s==='Delivered'?'p-del':s==='In Transit'?'p-tran':s==='Customs Hold'?'p-hold':'p-book';
+    document.getElementById('loadsBody').innerHTML = loads.map(l => {
+      const m = l.sell - l.buy;
+      const mp = l.sell ? Math.round((m/l.sell)*100) : 0;
+      return `<tr>
+        <td><strong>#${l.id}</strong><br/>${l.pol} → ${l.pod}</td>
+        <td>${l.mode}<br/><span style="font-size:0.78rem;color:#64748b;">${l.carrier}</span></td>
+        <td>${usd(l.buy)}</td>
+        <td>${usd(l.sell)}</td>
+        <td style="color:#15803d;font-weight:700;">${usd(m)} (${mp}%)</td>
+        <td><span class="pill ${cls(l.status)}">${l.status}</span></td>
+        <td><button class="btn-sec" onclick="cycleLoad(${l.id})">Next Status</button></td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('carrierBody').innerHTML = loads.map(l => {
+      const ok = l.coi && l.auth && l.podDoc;
+      return `<tr>
+        <td><strong>#${l.id}</strong> · ${l.carrier}</td>
+        <td>${usd(l.buy)}</td>
+        <td><input type="checkbox" ${l.coi?'checked':''} onchange="togC(${l.id},'coi')" /></td>
+        <td><input type="checkbox" ${l.auth?'checked':''} onchange="togC(${l.id},'auth')" /></td>
+        <td><input type="checkbox" ${l.podDoc?'checked':''} onchange="togC(${l.id},'podDoc')" /></td>
+        <td>${ok ? '<span class="pill p-del">Eligible</span>' : '<span class="pill p-hold">Hold Docs</span>'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('addLoad').addEventListener('click', () => {
+    const pol = document.getElementById('lPol').value.trim() || 'Origin';
+    const pod = document.getElementById('lPod').value.trim() || 'Destination';
+    loads.unshift({ id: Math.max(8040,...loads.map(l=>l.id))+1, pol, pod, mode: document.getElementById('lMode').value, carrier: document.getElementById('lCarrier').value.trim()||'TBD Carrier', buy:Number(document.getElementById('lBuy').value)||0, sell:Number(document.getElementById('lSell').value)||0, status:'Booked', coi:true, auth:true, podDoc:false });
+    save();
+  });
+
+  document.getElementById('importConf').addEventListener('click', () => {
+    const txt = document.getElementById('rawConf').value;
+    const get = (re, def) => { const m = txt.match(re); return m ? m[1].trim() : def; };
+    const pol = get(/Origin:\s*(.+)/i, 'Origin');
+    const pod = get(/Destination:\s*(.+)/i, 'Destination');
+    const mode = get(/Mode:\s*(.+)/i, 'Ocean LCL');
+    const carrier = get(/Carrier:\s*(.+)/i, 'TBD');
+    const buy = Number(get(/Buy:\s*([\d.]+)/i, '0')) || 0;
+    const sell = Number(get(/Sell:\s*([\d.]+)/i, '0')) || 0;
+    loads.unshift({ id: Math.max(8040,...loads.map(l=>l.id))+1, pol, pod, mode, carrier, buy, sell, status:'Booked', coi:true, auth:true, podDoc:false });
+    save();
+    document.getElementById('parseMsg').textContent = `✓ Imported ${pol} → ${pod} (${usd(sell - buy)} margin) into Load Board!`;
+  });
+
+  document.getElementById('exportCsv').addEventListener('click', () => {
+    const csv = ['ID,POL,POD,Mode,Carrier,Buy,Sell,Margin,Status', ...loads.map(l => `${l.id},"${l.pol}","${l.pod}","${l.mode}","${l.carrier}",${l.buy},${l.sell},${l.sell-l.buy},"${l.status}"`)].join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8;' }));
+    a.download = 'axiomgrid_freightdesk_loads.csv'; a.click();
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => { loads = structuredClone(SEED); save(); });
+  render();
+</script>
+</body>
+</html>
