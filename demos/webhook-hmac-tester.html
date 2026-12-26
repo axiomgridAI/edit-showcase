@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HMAC-SHA256 Webhook Signature Tester — Zero Upload | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --ok:#15803d; --bad:#b91c1c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:980px; margin:0 auto; padding:26px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .tag { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; width:fit-content; }
+  h1 { font-size:clamp(1.6rem,3.4vw,2.2rem); line-height:1.12; }
+  .sub { color:var(--muted); max-width:720px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:14px; }
+  label { font-size:0.78rem; font-weight:700; color:#334155; display:flex; flex-direction:column; gap:5px; }
+  input, textarea, select { padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-family:ui-monospace,Consolas,monospace; font-size:0.86rem; background:#fff; }
+  textarea { min-height:120px; }
+  .row2 { display:grid; grid-template-columns:1fr 160px; gap:12px; }
+  @media (max-width:700px) { .row2 { grid-template-columns:1fr; } }
+  .btn { background:var(--accent); color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.88rem; width:fit-content; }
+  .out { background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:12px 14px; font-family:ui-monospace,Consolas,monospace; font-size:0.84rem; word-break:break-all; }
+  .match-ok { background:#dcfce7; border-color:#86efac; color:var(--ok); font-weight:700; }
+  .match-bad { background:#fee2e2; border-color:#fca5a5; color:var(--bad); font-weight:700; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; Client-Side Webhook &amp; HMAC Verifier</span>
+    <a href="index.html">← All Free Tools</a>
+  </header>
+  <main class="wrap">
+    <div class="tag">100% Local Web Crypto API &bull; Never Logs Secrets</div>
+    <h1>Verify Stripe, Razorpay, Shopify &amp; GitHub Webhook Signatures</h1>
+    <p class="sub">Compute or validate HMAC-SHA256 / SHA-512 webhook digests right in your browser. Your signing secret never leaves your device.</p>
+
+    <section class="card">
+      <div class="row2">
+        <label>Webhook Signing Secret
+          <input id="secret" value="whsec_test_example_key_2026" />
+        </label>
+        <label>Algorithm
+          <select id="alg">
+            <option value="SHA-256">HMAC-SHA256</option>
+            <option value="SHA-512">HMAC-SHA512</option>
+          </select>
+        </label>
+      </div>
+      <label>Raw JSON Payload (exact body bytes)
+        <textarea id="payload">{"event":"invoice.paid","invoice_id":"AG-2026-001","amount":5900,"currency":"GBP"}</textarea>
+      </label>
+      <label>Expected Signature (optional — paste header hex to verify match)
+        <input id="expected" placeholder="Paste hex signature from X-Hub-Signature-256 / X-Razorpay-Signature" />
+      </label>
+      <button type="button" class="btn" id="runBtn">Compute &amp; Verify</button>
+
+      <div>
+        <div style="font-size:0.75rem;font-weight:700;color:#475569;margin-bottom:4px;">COMPUTED HEX SIGNATURE</div>
+        <div id="hexOut" class="out">—</div>
+      </div>
+      <div>
+        <div style="font-size:0.75rem;font-weight:700;color:#475569;margin-bottom:4px;">COMPUTED BASE64 SIGNATURE</div>
+        <div id="b64Out" class="out">—</div>
+      </div>
+      <div id="verifyOut" class="out" style="display:none;"></div>
+    </section>
+  </main>
+<script>
+  const enc = new TextEncoder();
+  async function compute() {
+    const secret = document.getElementById('secret').value;
+    const payload = document.getElementById('payload').value;
+    const alg = document.getElementById('alg').value;
+    const expected = document.getElementById('expected').value.trim().replace(/^sha(256|512)=/i, '').toLowerCase();
+
+    const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: alg }, false, ['sign']);
+    const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, enc.encode(payload)));
+    const hex = Array.from(sig).map(b => b.toString(16).padStart(2, '0')).join('');
+    const b64 = btoa(String.fromCharCode(...sig));
+
+    document.getElementById('hexOut').textContent = hex;
+    document.getElementById('b64Out').textContent = b64;
+
+    const v = document.getElementById('verifyOut');
+    if (expected) {
+      v.style.display = 'block';
+      const ok = hex.toLowerCase() === expected || b64 === document.getElementById('expected').value.trim();
+      v.className = 'out ' + (ok ? 'match-ok' : 'match-bad');
+      v.textContent = ok ? '✓ MATCH — Webhook signature is valid.' : '✕ MISMATCH — Payload, whitespace, or secret does not match.';
+    } else {
+      v.style.display = 'none';
+    }
+  }
+  ['secret','payload','alg','expected'].forEach(id => document.getElementById(id).addEventListener('input', compute));
+  document.getElementById('runBtn').addEventListener('click', compute);
+  compute();
+</script>
+</body>
+</html>
