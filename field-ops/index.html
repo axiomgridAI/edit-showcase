@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FieldOps Lite — Service Dispatch, AMC &amp; QR Portal | AxiomGrid AI Labs</title>
+<style>
+  :root {
+    --bg:#f8f5f2; --panel:#ffffff; --ink:#0f172a; --muted:#475569; --border:#e6dad2;
+    --accent:#ea580c; --accent-soft:#fff3eb; --ok:#15803d; --warn:#b45309; --bad:#b91c1c;
+    --dark:#0f172a;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; }
+  .sidebar { width:240px; background:var(--dark); color:#cbd5e1; padding:22px 16px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+  .brand { color:#fff; font-weight:800; font-size:1.1rem; padding:0 10px 18px; border-bottom:1px solid #1e293b; margin-bottom:10px; }
+  .brand span { color:var(--accent); }
+  .nav-btn { background:transparent; border:none; color:#cbd5e1; text-align:left; padding:10px 12px; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .nav-btn:hover { background:#1e293b; color:#fff; }
+  .nav-btn.active { background:var(--accent); color:#fff; }
+  .badge { font-size:0.7rem; padding:2px 7px; border-radius:999px; background:rgba(255,255,255,0.18); color:#fff; font-weight:700; }
+  .side-foot { margin-top:auto; padding-top:16px; border-top:1px solid #1e293b; font-size:0.75rem; color:#94a3b8; line-height:1.5; }
+  .side-foot a { color:#fdba74; text-decoration:none; font-weight:700; }
+
+  .main { flex:1; padding:26px 28px 56px; overflow-x:hidden; max-width:1200px; }
+  @media (max-width:860px) {
+    body { flex-direction:column; }
+    .sidebar { width:100%; flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px; padding:12px 14px; }
+    .brand { border-bottom:none; margin-bottom:0; padding:0 10px 0 0; }
+    .side-foot { display:none; }
+    .main { padding:18px 16px 40px; }
+  }
+
+  .hdr { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+  .hdr h1 { font-size:1.55rem; font-weight:800; letter-spacing:-0.02em; }
+  .hdr p { color:var(--muted); font-size:0.88rem; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:9px 15px; border-radius:8px; font-weight:700; font-size:0.84rem; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn:hover { background:#c2410c; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:7px 12px; border-radius:7px; font-weight:700; font-size:0.78rem; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn-ok { background:var(--ok); color:#fff; border:none; padding:6px 10px; border-radius:6px; font-weight:700; font-size:0.75rem; cursor:pointer; text-decoration:none; display:inline-block; }
+
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:20px; }
+  .kbox { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .kbox small { display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748b; letter-spacing:0.05em; }
+  .kbox strong { font-size:1.6rem; display:block; margin-top:4px; }
+  .kbox span { font-size:0.76rem; color:var(--muted); }
+
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+  .card h2 { font-size:0.95rem; font-weight:800; margin-bottom:12px; }
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; align-items:end; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:0.74rem; font-weight:700; color:#334155; }
+  input, select { padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem; background:#fff; font-family:inherit; }
+
+  table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+  th { background:var(--accent-soft); color:#9a3412; text-align:left; padding:10px; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em; border-bottom:1px solid var(--border); }
+  td { padding:10px; border-bottom:1px solid #e2e8f0; vertical-align:middle; }
+  .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:800; }
+  .p-sched { background:#e0f2fe; color:#0369a1; }
+  .p-prog { background:#fef3c7; color:var(--warn); }
+  .p-wait { background:#fee2e2; color:var(--bad); }
+  .p-done { background:#dcfce7; color:var(--ok); }
+
+  .bar-row { display:grid; grid-template-columns:130px 1fr 48px; gap:10px; align-items:center; margin-bottom:10px; font-size:0.84rem; font-weight:600; }
+  .bar-track { background:#f1f5f9; height:12px; border-radius:999px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:999px; }
+
+  .qr-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:14px; }
+  .qr-card { border:1.5px dashed #94a3b8; border-radius:10px; padding:14px; text-align:center; background:#fff; }
+  .qr-card img { width:124px; height:124px; margin:6px 0; }
+
+  .inv-box { background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:28px 32px; max-width:740px; }
+  .hidden { display:none !important; }
+  @media print {
+    .sidebar, .no-print { display:none !important; }
+    .main { padding:0; max-width:100%; }
+    .card, .inv-box { border:none; padding:0; }
+  }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Field<span>Ops</span> Lite</div>
+    <button class="nav-btn active" data-tab="overview">Overview</button>
+    <button class="nav-btn" data-tab="dispatch">Dispatch Board <span class="badge" id="bJobs">0</span></button>
+    <button class="nav-btn" data-tab="amc">AMC Renewals <span class="badge" id="bAmc">0</span></button>
+    <button class="nav-btn" data-tab="assets">Assets &amp; QR Tags</button>
+    <button class="nav-btn" data-tab="invoice">Service Invoice</button>
+    <div class="side-foot">
+      Local browser demo<br/>
+      (100% private storage)<br/>
+      <a href="../index.html">← AxiomGrid Hub</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- OVERVIEW -->
+    <section id="tab-overview">
+      <div class="hdr">
+        <div>
+          <h1>Field Operations &amp; Service Overview</h1>
+          <p>Built for HVAC, electrical, solar, CCTV, elevator &amp; industrial maintenance teams.</p>
+        </div>
+        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-sec" id="exportJson">Export Backup JSON</button>
+          <button class="btn-sec" id="resetAll">Reset Demo Data</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kbox"><small>Open Service Jobs</small><strong id="kOpen">0</strong><span>Scheduled + In Progress</span></div>
+        <div class="kbox"><small>Overdue AMCs</small><strong id="kOverdue" style="color:#b91c1c;">0</strong><span>Needs renewal chase</span></div>
+        <div class="kbox"><small>Pending AMC Value</small><strong id="kAmcVal">₹0</strong><span>Active uncollected</span></div>
+        <div class="kbox"><small>Completed Jobs Value</small><strong id="kDoneVal" style="color:#15803d;">₹0</strong><span>Ready to invoice</span></div>
+      </div>
+
+      <div class="card">
+        <h2>Job Status Breakdown</h2>
+        <div id="statusBars"></div>
+      </div>
+
+      <div class="card">
+        <h2>Urgent Action Queue</h2>
+        <div id="urgentList" style="font-size:0.86rem;color:#334155;display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- DISPATCH -->
+    <section id="tab-dispatch" class="hidden">
+      <div class="hdr">
+        <div><h1>Dispatch Board</h1><p>Assign tickets to technicians and send job sheets straight to WhatsApp.</p></div>
+      </div>
+      <div class="card no-print">
+        <h2>Create New Service Job</h2>
+        <div class="form-grid">
+          <label>Client / Site<input id="jClient" placeholder="Apex Cold Storage" /></label>
+          <label>Issue / Task<input id="jTask" placeholder="Chiller Compressor Check" /></label>
+          <label>Technician<input id="jTech" placeholder="Karthik M" /></label>
+          <label>Tech Phone (WhatsApp)<input id="jPhone" placeholder="919840011223" /></label>
+          <label>Est. Fee (₹)<input id="jFee" type="number" value="4500" /></label>
+          <button class="btn" id="addJob">+ Assign Job</button>
+        </div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ID &amp; Client</th><th>Task</th><th>Technician</th><th>Status</th><th>Fee</th><th>Actions</th></tr></thead>
+          <tbody id="jobsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AMC -->
+    <section id="tab-amc" class="hidden">
+      <div class="hdr">
+        <div><h1>AMC Renewal Tracker</h1><p>Auto-flags overdue maintenance agreements with 1-click renewal chases.</p></div>
+      </div>
+      <div class="card no-print">
+        <h2>Add AMC Contract</h2>
+        <div class="form-grid">
+          <label>Client<input id="aClient" placeholder="Metro Plaza" /></label>
+          <label>Coverage<input id="aScope" placeholder="12x AC Units Quarterly" /></label>
+          <label>Fee (₹)<input id="aFee" type="number" value="24000" /></label>
+          <label>Renewal Due<input id="aDue" type="date" /></label>
+          <label>Email<input id="aEmail" placeholder="ops@client.in" /></label>
+          <button class="btn" id="addAmc">+ Add AMC</button>
+        </div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Client &amp; Coverage</th><th>Fee</th><th>Due Date</th><th>State</th><th>Chase</th><th>Update</th></tr></thead>
+          <tbody id="amcBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ASSETS -->
+    <section id="tab-assets" class="hidden">
+      <div class="hdr">
+        <div><h1>Registered Equipment &amp; QR Tags</h1><p>Print durable QR labels to stick on chillers, panels, pumps, or machines.</p></div>
+        <button class="btn no-print" onclick="window.print()">Print QR Sheet</button>
+      </div>
+      <div class="card no-print">
+        <div class="form-grid">
+          <label>Asset Tag ID<input id="eqId" placeholder="CHL-09" /></label>
+          <label>Equipment Name<input id="eqName" placeholder="Screw Chiller 120TR" /></label>
+          <label>Site / Bay<input id="eqSite" placeholder="Plant B · Roof" /></label>
+          <button class="btn" id="addEq">+ Register Asset</button>
+        </div>
+      </div>
+      <div class="qr-grid" id="qrGrid"></div>
+    </section>
+
+    <!-- INVOICE -->
+    <section id="tab-invoice" class="hidden">
+      <div class="hdr no-print">
+        <div><h1>Quick Service Invoice</h1><p>Turn any completed job into a clean PDF invoice in one click.</p></div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="invJobSel"></select>
+          <button class="btn" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+      <div class="inv-box" id="invPreview"></div>
+    </section>
+  </main>
+
+<script>
+  const STORE = 'axiomgrid_fieldops_v1';
+  const dayIso = (off) => new Date(Date.now() + off * 86400000).toISOString().slice(0,10);
+  const SEED = {
+    jobs: [
+      { id:1041, client:'Sri Balaji Diagnostics', task:'AHU Belt & Filter Replacement', tech:'Arjun K', phone:'919840011223', status:'In Progress', fee:5800 },
+      { id:1042, client:'Kaveri Precision Works', task:'CNC Chiller Pressure Drop', tech:'Suresh R', phone:'919444011224', status:'Scheduled', fee:8500 },
+      { id:1043, client:'GreenPark Towers', task:'Basement Exhaust Motor Fault', tech:'Manoj V', phone:'919840122334', status:'Waiting Parts', fee:12400 },
+      { id:1044, client:'Vasanth Dental Care', task:'Split AC Gas Top-Up (Room 2)', tech:'Arjun K', phone:'919840011223', status:'Completed', fee:3600 }
+    ],
+    amcs: [
+      { id:1, client:'Sri Balaji Diagnostics', scope:'HVAC Quarterly AMC (8 Units)', fee:32000, due:dayIso(-8), email:'accounts@balajidiag.in', paid:false },
+      { id:2, client:'Metro Cold Storage', scope:'Process Chiller Annual Plan', fee:48000, due:dayIso(5), email:'ops@metrocold.in', paid:false },
+      { id:3, client:'Kaveri Precision Works', scope:'Panel & Electrical Safety Check', fee:22000, due:dayIso(24), email:'maint@kaveriworks.in', paid:false }
+    ],
+    assets: [
+      { id:'CHL-01', name:'Air-Cooled Chiller 80TR', site:'Sri Balaji · Terrace' },
+      { id:'AHU-04', name:'Fresh Air Handling Unit', site:'GreenPark · Floor 2' },
+      { id:'PNL-12', name:'Main LT Distribution Board', site:'Kaveri Works · Bay A' }
+    ]
+  };
+
+  let db = load();
+  function load() {
+    try { return JSON.parse(localStorage.getItem(STORE)) || structuredClone(SEED); }
+    catch { return structuredClone(SEED); }
+  }
+  function save() { localStorage.setItem(STORE, JSON.stringify(db)); renderAll(); }
+  function diff(d) { return Math.round((new Date(d+'T00:00:00') - new Date(dayIso(0)+'T00:00:00'))/86400000); }
+  const rs = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['overview','dispatch','amc','assets','invoice'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== btn.dataset.tab);
+      });
+    });
+  });
+
+  window.cycleStatus = (id) => {
+    const order = ['Scheduled','In Progress','Waiting Parts','Completed'];
+    db.jobs = db.jobs.map(j => j.id === id ? { ...j, status: order[(order.indexOf(j.status) + 1) % order.length] } : j);
+    save();
+  };
+  window.toggleAmc = (id) => {
+    db.amcs = db.amcs.map(a => a.id === id ? { ...a, paid: !a.paid } : a);
+    save();
+  };
+
+  function renderAll() {
+    const openJobs = db.jobs.filter(j => j.status !== 'Completed').length;
+    const overdueAmc = db.amcs.filter(a => !a.paid && diff(a.due) < 0);
+    const pendingAmcVal = db.amcs.filter(a => !a.paid).reduce((s,a)=>s+Number(a.fee||0),0);
+    const doneVal = db.jobs.filter(j => j.status === 'Completed').reduce((s,j)=>s+Number(j.fee||0),0);
+
+    document.getElementById('bJobs').textContent = openJobs;
+    document.getElementById('bAmc').textContent = overdueAmc.length;
+    document.getElementById('kOpen').textContent = openJobs;
+    document.getElementById('kOverdue').textContent = overdueAmc.length;
+    document.getElementById('kAmcVal').textContent = rs(pendingAmcVal);
+    document.getElementById('kDoneVal').textContent = rs(doneVal);
+
+    const statuses = [
+      { k:'Scheduled', c:'#0284c7' }, { k:'In Progress', c:'#d97706' },
+      { k:'Waiting Parts', c:'#dc2626' }, { k:'Completed', c:'#16a34a' }
+    ];
+    const total = Math.max(1, db.jobs.length);
+    document.getElementById('statusBars').innerHTML = statuses.map(st => {
+      const cnt = db.jobs.filter(j => j.status === st.k).length;
+      return `<div class="bar-row"><span>${st.k}</span><div class="bar-track"><div class="bar-fill" style="width:${(cnt/total)*100}%;background:${st.c};"></div></div><span>${cnt}</span></div>`;
+    }).join('');
+
+    const urg = [];
+    overdueAmc.forEach(a => urg.push(`<div>• <strong style="color:#b91c1c;">Overdue AMC (${Math.abs(diff(a.due))}d):</strong> ${a.client} — ${rs(a.fee)}</div>`));
+    db.jobs.filter(j => j.status === 'Waiting Parts').forEach(j => urg.push(`<div>• <strong style="color:#b45309;">Blocked Job #${j.id}:</strong> ${j.client} (${j.task})</div>`));
+    document.getElementById('urgentList').innerHTML = urg.length ? urg.join('') : '<div style="color:#15803d;font-weight:700;">All clear — no overdue AMCs or blocked tickets.</div>';
+
+    const pillCls = s => s==='Completed'?'p-done':s==='In Progress'?'p-prog':s==='Waiting Parts'?'p-wait':'p-sched';
+    document.getElementById('jobsBody').innerHTML = db.jobs.map(j => {
+      const waMsg = `Dispatch Ticket #${j.id}\nSite: ${j.client}\nTask: ${j.task}\nStatus: ${j.status}`;
+      const wa = `https://wa.me/${(j.phone||'').replace(/\D/g,'')}?text=${encodeURIComponent(waMsg)}`;
+      return `<tr>
+        <td><strong>#${j.id}</strong><br/>${j.client}</td>
+        <td>${j.task}</td>
+        <td>${j.tech}</td>
+        <td><span class="pill ${pillCls(j.status)}">${j.status}</span></td>
+        <td><strong>${rs(j.fee)}</strong></td>
+        <td style="white-space:nowrap;">
+          <button class="btn-sec" onclick="cycleStatus(${j.id})">Next Status</button>
+          <a class="btn-ok" target="_blank" rel="noreferrer" href="${wa}">WhatsApp Tech</a>
+        </td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('amcBody').innerHTML = db.amcs.map(a => {
+      const d = diff(a.due);
+      const st = a.paid ? '<span class="pill p-done">Renewed / Paid</span>' : d < 0 ? `<span class="pill p-wait">Overdue ${Math.abs(d)}d</span>` : d <= 15 ? `<span class="pill p-prog">Due in ${d}d</span>` : `<span class="pill p-sched">In ${d}d</span>`;
+      const mail = `mailto:${a.email}?subject=${encodeURIComponent('AMC Renewal Reminder: '+a.scope)}&body=${encodeURIComponent(`Hi ${a.client} team,\n\nReminder regarding your ${a.scope} (${rs(a.fee)}), due ${a.due}.\n\nBest regards,\nFieldOps Service Team`)}`;
+      return `<tr>
+        <td><strong>${a.client}</strong><br/><span style="color:#64748b;font-size:0.78rem;">${a.scope}</span></td>
+        <td><strong>${rs(a.fee)}</strong></td>
+        <td>${a.due}</td>
+        <td>${st}</td>
+        <td><a class="btn-sec" href="${mail}">Email Reminder</a></td>
+        <td><button class="btn-sec" onclick="toggleAmc(${a.id})">${a.paid?'Reopen':'Mark Paid'}</button></td>
+      </tr>`;
+    }).join('');
+
+    document.getElementById('qrGrid').innerHTML = db.assets.map(eq => {
+      const url = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent('ASSET:'+eq.id+' | '+eq.name+' | '+eq.site)}`;
+      return `<div class="qr-card">
+        <div style="font-size:0.7rem;font-weight:800;color:#ea580c;text-transform:uppercase;">FieldOps Service Tag</div>
+        <img src="${url}" alt="${eq.id}" />
+        <div style="font-weight:800;font-size:1rem;">${eq.id}</div>
+        <div style="font-size:0.8rem;color:#334155;">${eq.name}</div>
+        <div style="font-size:0.74rem;color:#64748b;">${eq.site}</div>
+      </div>`;
+    }).join('');
+
+    const sel = document.getElementById('invJobSel');
+    const prev = sel.value;
+    sel.innerHTML = db.jobs.map(j => `<option value="${j.id}">#${j.id} — ${j.client} (${rs(j.fee)})</option>`).join('');
+    if (prev && db.jobs.some(j => String(j.id) === prev)) sel.value = prev;
+    renderInvoice();
+  }
+
+  function renderInvoice() {
+    const id = Number(document.getElementById('invJobSel').value);
+    const j = db.jobs.find(x => x.id === id) || db.jobs[0];
+    if (!j) return;
+    const tax = j.fee * 0.18;
+    document.getElementById('invPreview').innerHTML = `
+      <div style="display:flex;justify-content:space-between;border-bottom:3px solid #ea580c;padding-bottom:14px;margin-bottom:18px;">
+        <div><h2 style="font-size:1.4rem;margin:0;">AxiomGrid FieldOps</h2><div style="font-size:0.82rem;color:#64748b;">Service &amp; Maintenance Invoice</div></div>
+        <div style="text-align:right;font-size:0.84rem;color:#475569;"><strong>INV-${j.id}</strong><br/>Date: ${dayIso(0)}</div>
+      </div>
+      <div style="margin-bottom:16px;font-size:0.9rem;"><strong>Billed To:</strong> ${j.client}</div>
+      <table style="margin-bottom:16px;">
+        <thead><tr><th>Service Description</th><th style="text-align:right;">Amount</th></tr></thead>
+        <tbody><tr><td>Ticket #${j.id}: ${j.task} (Tech: ${j.tech})</td><td style="text-align:right;">${rs(j.fee)}</td></tr></tbody>
+      </table>
+      <div style="margin-left:auto;width:240px;font-size:0.9rem;display:flex;flex-direction:column;gap:5px;">
+        <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><span>${rs(j.fee)}</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>GST (18%)</span><span>${rs(tax)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;border-top:2px solid #0f172a;padding-top:6px;"><span>Total Due</span><span>${rs(j.fee + tax)}</span></div>
+      </div>
+    `;
+  }
+
+  document.getElementById('addJob').addEventListener('click', () => {
+    const client = document.getElementById('jClient').value.trim();
+    if (!client) return;
+    db.jobs.unshift({ id: Math.max(1040, ...db.jobs.map(j=>j.id))+1, client, task: document.getElementById('jTask').value.trim()||'Service Visit', tech: document.getElementById('jTech').value.trim()||'Unassigned', phone: document.getElementById('jPhone').value.trim(), status:'Scheduled', fee: Number(document.getElementById('jFee').value)||0 });
+    document.getElementById('jClient').value = ''; document.getElementById('jTask').value = '';
+    save();
+  });
+  document.getElementById('addAmc').addEventListener('click', () => {
+    const client = document.getElementById('aClient').value.trim();
+    if (!client) return;
+    db.amcs.unshift({ id: Date.now(), client, scope: document.getElementById('aScope').value.trim()||'Annual Maintenance', fee: Number(document.getElementById('aFee').value)||0, due: document.getElementById('aDue').value||dayIso(30), email: document.getElementById('aEmail').value.trim(), paid:false });
+    document.getElementById('aClient').value = ''; save();
+  });
+  document.getElementById('addEq').addEventListener('click', () => {
+    const id = document.getElementById('eqId').value.trim();
+    if (!id) return;
+    db.assets.unshift({ id, name: document.getElementById('eqName').value.trim()||'Equipment', site: document.getElementById('eqSite').value.trim()||'Main Site' });
+    document.getElementById('eqId').value = ''; save();
+  });
+  document.getElementById('invJobSel').addEventListener('change', renderInvoice);
+  document.getElementById('exportJson').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type:'application/json' }));
+    a.download = 'axiomgrid_fieldops_backup.json'; a.click();
+  });
+  document.getElementById('resetAll').addEventListener('click', () => { db = structuredClone(SEED); save(); });
+  document.getElementById('aDue').value = dayIso(14);
+  renderAll();
+</script>
+</body>
+</html>
