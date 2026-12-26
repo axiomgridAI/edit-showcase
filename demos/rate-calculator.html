@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Freelance &amp; Agency Rate + Fee Calculator (PayPal vs Wise vs Upwork) | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --ok:#15803d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:980px; margin:0 auto; padding:26px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .tag { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; width:fit-content; }
+  h1 { font-size:clamp(1.6rem,3.4vw,2.2rem); line-height:1.12; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+  label { font-size:0.78rem; font-weight:700; color:#334155; display:flex; flex-direction:column; gap:4px; }
+  input, select { padding:9px 11px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.9rem; background:#fff; }
+  .row { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0; font-size:0.9rem; }
+  .row.best { background:#dcfce7; border-color:#86efac; }
+  .row strong { font-size:1rem; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; International Payment Fee &amp; Rate Calculator</span>
+    <a href="index.html">← All Free Tools</a>
+  </header>
+  <main class="wrap">
+    <div class="tag">Built for Indian &amp; Global Freelancers / Studios</div>
+    <h1>See What You Actually Keep: Wise vs. Razorpay vs. PayPal vs. Upwork</h1>
+    <div class="grid">
+      <section class="card">
+        <label>Invoice Amount
+          <input id="amt" type="number" min="1" value="500" />
+        </label>
+        <label>Currency
+          <select id="cur">
+            <option value="USD|84.5">USD ($) ≈ ₹84.5</option>
+            <option value="GBP|106.5">GBP (£) ≈ ₹106.5</option>
+            <option value="AUD|53.5">AUD (A$) ≈ ₹53.5</option>
+            <option value="SGD|62.5">SGD (S$) ≈ ₹62.5</option>
+          </select>
+        </label>
+        <label>Custom FX Rate Override (optional ₹ per unit)
+          <input id="fxOverride" type="number" step="0.1" placeholder="Leave blank for default estimate" />
+        </label>
+        <label>Estimated Work Hours (for effective hourly rate)
+          <input id="hrs" type="number" min="1" value="10" />
+        </label>
+      </section>
+
+      <section class="card" id="results"></section>
+    </div>
+    <p style="font-size:0.78rem;color:#64748b;">Estimates use typical public fee + FX spread bands for quick planning; verify exact live rates inside your payment provider before invoicing.</p>
+  </main>
+<script>
+  function calc() {
+    const amt = Number(document.getElementById('amt').value) || 0;
+    const [code, defFx] = document.getElementById('cur').value.split('|');
+    const fx = Number(document.getElementById('fxOverride').value) || Number(defFx);
+    const hrs = Math.max(1, Number(document.getElementById('hrs').value) || 1);
+    const grossInr = amt * fx;
+
+    const providers = [
+      { name: 'Wise Business (~0.6% fee, 0% FX markup)', feePct: 0.006, fixed: 0 },
+      { name: 'Razorpay MoneySaver (~1% fee, 0% FX)', feePct: 0.01, fixed: 0 },
+      { name: 'Skydo ($19 flat, 0% FX)', feePct: 0, fixed: 19 },
+      { name: 'Payoneer (~3% total conversion)', feePct: 0.03, fixed: 0 },
+      { name: 'PayPal (~4.4% + ~3% FX spread)', feePct: 0.074, fixed: 0.30 },
+      { name: 'Upwork Direct (~10% fee + withdrawal)', feePct: 0.105, fixed: 1 }
+    ];
+
+    const computed = providers.map(p => {
+      const feeInCur = amt * p.feePct + p.fixed;
+      const netInr = Math.max(0, (amt - feeInCur) * fx);
+      return { ...p, netInr, lostInr: grossInr - netInr, perHr: netInr / hrs };
+    });
+    const maxNet = Math.max(...computed.map(c => c.netInr));
+
+    document.getElementById('results').innerHTML = `
+      <div style="font-size:0.8rem;font-weight:700;color:#475569;">GROSS VALUE: <strong>₹${grossInr.toLocaleString('en-IN',{maximumFractionDigits:0})}</strong> (${code} ${amt} @ ₹${fx})</div>
+      ${computed.map(c => `
+        <div class="row ${c.netInr === maxNet ? 'best' : ''}">
+          <div>
+            <strong>${c.name}</strong><br/>
+            <span style="font-size:0.76rem;color:#64748b;">Fees/FX loss: ₹${c.lostInr.toLocaleString('en-IN',{maximumFractionDigits:0})} &bull; ₹${c.perHr.toLocaleString('en-IN',{maximumFractionDigits:0})}/hr</span>
+          </div>
+          <strong style="color:${c.netInr === maxNet ? '#15803d' : '#0f172a'};">₹${c.netInr.toLocaleString('en-IN',{maximumFractionDigits:0})}</strong>
+        </div>
+      `).join('')}
+    `;
+  }
+  ['amt','cur','fxOverride','hrs'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>

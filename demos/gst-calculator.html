@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>India GST &amp; Reverse GST Calculator (CGST / SGST / IGST) | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#fff9f5; --card:#ffffff; --ink:#0f172a; --muted:#475569; --border:#f2d5c4; --accent:#ea580c; --ok:#15803d; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fdba74; font-weight:700; text-decoration:none; }
+  .wrap { max-width:920px; margin:0 auto; padding:26px 20px 56px; display:flex; flex-direction:column; gap:18px; }
+  .tag { display:inline-block; background:#ffe8d9; color:#c2410c; font-weight:700; font-size:12px; padding:4px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; width:fit-content; }
+  h1 { font-size:clamp(1.6rem,3.4vw,2.2rem); line-height:1.12; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+  @media (max-width:740px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:12px; }
+  label { font-size:0.78rem; font-weight:700; color:#334155; display:flex; flex-direction:column; gap:4px; }
+  input, select { padding:10px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.92rem; background:#fff; }
+  .line { display:flex; justify-content:space-between; padding:10px 12px; border-radius:8px; background:#f8fafc; border:1px solid #e2e8f0; font-size:0.92rem; }
+  .grand { background:#fff3eb; border-color:#f2d5c4; font-size:1.1rem; font-weight:800; color:#c2410c; }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span><strong>AxiomGrid AI Labs</strong> &bull; Instant India GST &amp; Reverse GST Calculator</span>
+    <a href="index.html">← All Free Tools</a>
+  </header>
+  <main class="wrap">
+    <div class="tag">Domestic &amp; Export Quick Calculator</div>
+    <h1>Forward GST, Reverse GST &amp; CGST / SGST Split</h1>
+    <div class="grid">
+      <section class="card">
+        <label>Amount (₹)
+          <input id="amt" type="number" min="0" value="10000" />
+        </label>
+        <label>Calculation Mode
+          <select id="mode">
+            <option value="excl">GST Exclusive (Add GST on top)</option>
+            <option value="incl">GST Inclusive (Reverse GST — extract base)</option>
+          </select>
+        </label>
+        <label>GST Slab
+          <select id="rate">
+            <option value="18">18% (Services / Software / Standard)</option>
+            <option value="12">12% (Selected Goods / Works)</option>
+            <option value="5">5% (Essential / Transport)</option>
+            <option value="28">28% (Luxury / Industrial)</option>
+            <option value="0">0% (Export of Services under LUT — P0802)</option>
+          </select>
+        </label>
+        <label>Supply Type
+          <select id="supply">
+            <option value="intra">Intra-State (CGST + SGST)</option>
+            <option value="inter">Inter-State / Export (IGST)</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="line"><span>Base Taxable Value</span><strong id="vBase">₹0.00</strong></div>
+        <div class="line" id="rowSplit1"><span>CGST</span><strong id="vSplit1">₹0.00</strong></div>
+        <div class="line" id="rowSplit2"><span>SGST</span><strong id="vSplit2">₹0.00</strong></div>
+        <div class="line" id="rowIgst" style="display:none;"><span>IGST</span><strong id="vIgst">₹0.00</strong></div>
+        <div class="line"><span>Total GST Amount</span><strong id="vTax">₹0.00</strong></div>
+        <div class="line grand"><span>Final Invoice Total</span><strong id="vTotal">₹0.00</strong></div>
+      </section>
+    </div>
+  </main>
+<script>
+  const fmt = n => '₹' + Number(n || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function calc() {
+    const amt = Number(document.getElementById('amt').value) || 0;
+    const mode = document.getElementById('mode').value;
+    const r = Number(document.getElementById('rate').value) || 0;
+    const intra = document.getElementById('supply').value === 'intra';
+
+    const base = mode === 'excl' ? amt : amt / (1 + r / 100);
+    const tax = mode === 'excl' ? base * (r / 100) : amt - base;
+    const total = base + tax;
+
+    document.getElementById('vBase').textContent = fmt(base);
+    document.getElementById('vTax').textContent = fmt(tax);
+    document.getElementById('vTotal').textContent = fmt(total);
+
+    document.getElementById('rowSplit1').style.display = intra ? 'flex' : 'none';
+    document.getElementById('rowSplit2').style.display = intra ? 'flex' : 'none';
+    document.getElementById('rowIgst').style.display = intra ? 'none' : 'flex';
+    document.getElementById('vSplit1').textContent = fmt(tax / 2);
+    document.getElementById('vSplit2').textContent = fmt(tax / 2);
+    document.getElementById('vIgst').textContent = fmt(tax);
+  }
+  ['amt','mode','rate','supply'].forEach(id => document.getElementById(id).addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>
