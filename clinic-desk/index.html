@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ClinicDesk Lite — Booking, Token &amp; Staff Split-Pay Portal | AxiomGrid AI Labs</title>
+<style>
+  :root { --bg:#f5faf8; --panel:#ffffff; --ink:#0f172a; --muted:#475569; --border:#d1e7dd; --accent:#0d9488; --ok:#15803d; --warn:#b45309; --bad:#b91c1c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; }
+  .sidebar { width:240px; background:#0f172a; color:#cbd5e1; padding:22px 16px; display:flex; flex-direction:column; gap:6px; flex-shrink:0; }
+  .brand { color:#fff; font-weight:800; font-size:1.12rem; padding:0 10px 18px; border-bottom:1px solid #1e293b; margin-bottom:10px; }
+  .brand span { color:#2dd4bf; }
+  .nav-btn { background:transparent; border:none; color:#cbd5e1; text-align:left; padding:10px 12px; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center; }
+  .nav-btn:hover { background:#1e293b; color:#fff; }
+  .nav-btn.active { background:var(--accent); color:#fff; }
+  .badge { font-size:0.7rem; padding:2px 7px; border-radius:999px; background:rgba(255,255,255,0.18); color:#fff; font-weight:700; }
+  .side-foot { margin-top:auto; padding-top:16px; border-top:1px solid #1e293b; font-size:0.75rem; color:#94a3b8; line-height:1.5; }
+  .side-foot a { color:#5eead4; text-decoration:none; font-weight:700; }
+
+  .main { flex:1; padding:26px 28px 56px; overflow-x:hidden; max-width:1200px; }
+  @media (max-width:860px) {
+    body { flex-direction:column; }
+    .sidebar { width:100%; flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px; padding:12px 14px; }
+    .brand { border-bottom:none; margin-bottom:0; padding:0 10px 0 0; }
+    .side-foot { display:none; }
+    .main { padding:18px 16px 40px; }
+  }
+
+  .hdr { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+  .hdr h1 { font-size:1.55rem; font-weight:800; }
+  .hdr p { color:var(--muted); font-size:0.88rem; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:9px 15px; border-radius:8px; font-weight:700; font-size:0.84rem; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn-ok { background:var(--ok); color:#fff; border:none; padding:6px 10px; border-radius:6px; font-weight:700; font-size:0.75rem; cursor:pointer; text-decoration:none; display:inline-block; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid #cbd5e1; padding:7px 12px; border-radius:7px; font-weight:700; font-size:0.78rem; cursor:pointer; }
+
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:20px; }
+  .kbox { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .kbox small { display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase; color:#64748b; }
+  .kbox strong { font-size:1.55rem; display:block; margin-top:4px; }
+  .kbox span { font-size:0.76rem; color:var(--muted); }
+
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+  .card h2 { font-size:0.95rem; font-weight:800; margin-bottom:12px; }
+  .form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:10px; align-items:end; }
+  label { display:flex; flex-direction:column; gap:4px; font-size:0.74rem; font-weight:700; color:#334155; }
+  input, select { padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.84rem; background:#fff; }
+
+  table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+  th { background:#e6f7f5; color:#115e59; text-align:left; padding:10px; font-size:0.72rem; text-transform:uppercase; border-bottom:1px solid var(--border); }
+  td { padding:10px; border-bottom:1px solid #e2e8f0; vertical-align:middle; }
+  .pill { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.72rem; font-weight:800; }
+  .p-wait { background:#fef3c7; color:var(--warn); }
+  .p-in { background:#e0f2fe; color:#0369a1; }
+  .p-done { background:#dcfce7; color:var(--ok); }
+  .token-box { background:linear-gradient(135deg,#0f172a,#115e59); color:#fff; border-radius:16px; padding:38px; text-align:center; display:flex; flex-direction:column; gap:10px; align-items:center; }
+  .token-big { font-size:clamp(4rem,10vw,6.8rem); font-weight:900; line-height:1; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">Clinic<span>Desk</span> Lite</div>
+    <button class="nav-btn active" data-tab="overview">Overview</button>
+    <button class="nav-btn" data-tab="appts">Appointments <span class="badge" id="bAppts">0</span></button>
+    <button class="nav-btn" data-tab="token">Token Caller</button>
+    <button class="nav-btn" data-tab="payroll">Doctor Split-Pay</button>
+    <div class="side-foot">
+      Local browser demo<br/>
+      (100% private storage)<br/>
+      <a href="../index.html">← AxiomGrid Hub</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="tab-overview">
+      <div class="hdr">
+        <div><h1>Clinic Front-Desk Overview</h1><p>Appointments, waiting token display &amp; associate commission splits for dental, physio &amp; diagnostic clinics.</p></div>
+        <button class="btn-sec" id="resetBtn">Reset Demo</button>
+      </div>
+      <div class="kpis">
+        <div class="kbox"><small>Appointments Today</small><strong id="kTot">0</strong><span>Total scheduled</span></div>
+        <div class="kbox"><small>Waiting in Lobby</small><strong id="kWait" style="color:#b45309;">0</strong><span>Queued for call</span></div>
+        <div class="kbox"><small>Daily Production</small><strong id="kProd" style="color:#0d9488;">₹0</strong><span>Gross billing</span></div>
+        <div class="kbox"><small>Doctor Payout Due</small><strong id="kPay" style="color:#15803d;">₹0</strong><span>Net after lab fees</span></div>
+      </div>
+      <div class="card">
+        <h2>Now Serving Token</h2>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+          <div><strong style="font-size:2rem;color:#0d9488;" id="ovToken">OPD-12</strong><div style="color:#475569;font-size:0.88rem;" id="ovDoc">Room 1 • Dr. Kavya Nair</div></div>
+          <button class="btn" id="ovNext">Call Next Token →</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-appts" class="hidden">
+      <div class="hdr"><div><h1>Appointments &amp; Reminders</h1><p>Book patients and send 1-click WhatsApp visit reminders.</p></div></div>
+      <div class="card">
+        <div class="form-grid">
+          <label>Patient Name<input id="pName" placeholder="Ravi Shankar" /></label>
+          <label>Treatment<input id="pTreat" placeholder="Root Canal Consult" /></label>
+          <label>Doctor<select id="pDoc"><option>Dr. Kavya Nair</option><option>Dr. Arjun Rao</option><option>Dr. Meera Iyer</option></select></label>
+          <label>Fee (₹)<input id="pFee" type="number" value="1500" /></label>
+          <label>Lab Cost (₹)<input id="pLab" type="number" value="0" /></label>
+          <label>Phone<input id="pPhone" placeholder="919840011223" /></label>
+          <button class="btn" id="addAppt">+ Book Slot</button>
+        </div>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Patient &amp; Treatment</th><th>Doctor</th><th>Fee</th><th>Lab</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="apptBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-token" class="hidden">
+      <div class="hdr"><div><h1>Lobby Token Caller</h1><p>Works on any clinic TV screen with optional audio chime.</p></div></div>
+      <div class="token-box">
+        <div style="font-size:0.9rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#99f6e4;">Now Serving</div>
+        <div class="token-big" id="tkNum">OPD-12</div>
+        <div style="font-size:1.2rem;color:#e2e8f0;" id="tkDoc">Room 1 • Dr. Kavya Nair</div>
+        <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn" style="background:#fff;color:#0f172a;" id="tkNext">Call Next Patient →</button>
+          <button class="btn" style="background:rgba(255,255,255,0.16);" id="tkChime">Replay Chime</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-payroll" class="hidden">
+      <div class="hdr">
+        <div><h1>Associate Doctor Commission Reconciler</h1><p>Automatically computes <strong>(Production − Lab Fee) × Split %</strong> so monthly payroll takes seconds.</p></div>
+        <label style="flex-direction:row;align-items:center;gap:8px;">Default Split %<input id="splitPct" type="number" value="40" style="width:70px;" /></label>
+      </div>
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Doctor</th><th>Cases</th><th>Gross Production</th><th>Lab Fees</th><th>Net Base</th><th>Commission Payout</th></tr></thead>
+          <tbody id="payBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const STORE = 'axiomgrid_clinicdesk_v1';
+  const SEED = {
+    token: 12,
+    split: 40,
+    appts: [
+      { id:1, name:'Ananya S', treat:'Dental Scaling & Checkup', doc:'Dr. Kavya Nair', fee:1200, lab:0, phone:'919840011223', status:'Done' },
+      { id:2, name:'Prakash V', treat:'Zirconia Crown Prep', doc:'Dr. Arjun Rao', fee:8500, lab:2800, phone:'919444011224', status:'In Room' },
+      { id:3, name:'Divya M', treat:'Physio Knee Session', doc:'Dr. Meera Iyer', fee:1800, lab:0, phone:'919840122334', status:'Waiting' },
+      { id:4, name:'Karthik B', treat:'Root Canal Stage 1', doc:'Dr. Arjun Rao', fee:4500, lab:600, phone:'919940233445', status:'Waiting' }
+    ]
+  };
+  let db = load();
+  function load() { try { return JSON.parse(localStorage.getItem(STORE)) || structuredClone(SEED); } catch { return structuredClone(SEED); } }
+  function save() { localStorage.setItem(STORE, JSON.stringify(db)); render(); }
+  const rs = n => '₹' + Number(n||0).toLocaleString('en-IN');
+
+  function chime() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [659, 987].forEach((f,i)=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=f; g.gain.setValueAtTime(0.08, ctx.currentTime+i*0.14); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+i*0.14+0.3); o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime+i*0.14); o.stop(ctx.currentTime+i*0.14+0.32); });
+    } catch {}
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      ['overview','appts','token','payroll'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden', t!==btn.dataset.tab));
+    });
+  });
+
+  window.cycleA = id => {
+    const seq = ['Waiting','In Room','Done'];
+    db.appts = db.appts.map(a => a.id===id ? { ...a, status:seq[(seq.indexOf(a.status)+1)%seq.length] } : a);
+    save();
+  };
+
+  function render() {
+    const waiting = db.appts.filter(a=>a.status==='Waiting').length;
+    const prod = db.appts.reduce((s,a)=>s+Number(a.fee||0),0);
+    const labTot = db.appts.reduce((s,a)=>s+Number(a.lab||0),0);
+    const sp = Number(db.split)||40;
+    const payout = Math.max(0, (prod - labTot) * (sp/100));
+
+    document.getElementById('bAppts').textContent = db.appts.length;
+    document.getElementById('kTot').textContent = db.appts.length;
+    document.getElementById('kWait').textContent = waiting;
+    document.getElementById('kProd').textContent = rs(prod);
+    document.getElementById('kPay').textContent = rs(payout);
+    document.getElementById('ovToken').textContent = `OPD-${db.token}`;
+    document.getElementById('tkNum').textContent = `OPD-${db.token}`;
+    document.getElementById('splitPct').value = sp;
+
+    const pcls = s => s==='Done'?'p-done':s==='In Room'?'p-in':'p-wait';
+    document.getElementById('apptBody').innerHTML = db.appts.map(a => {
+      const wa = `https://wa.me/${(a.phone||'').replace(/\D/g,'')}?text=${encodeURIComponent(`Hi ${a.name}, reminder for your ${a.treat} appointment with ${a.doc}. Please reply to confirm.`)}`;
+      return `<tr>
+        <td><strong>${a.name}</strong><br/><span style="font-size:0.78rem;color:#64748b;">${a.treat}</span></td>
+        <td>${a.doc}</td>
+        <td>${rs(a.fee)}</td>
+        <td>${rs(a.lab)}</td>
+        <td><span class="pill ${pcls(a.status)}">${a.status}</span></td>
+        <td style="white-space:nowrap;">
+          <button class="btn-sec" onclick="cycleA(${a.id})">Next Status</button>
+          <a class="btn-ok" target="_blank" rel="noreferrer" href="${wa}">WhatsApp</a>
+        </td>
+      </tr>`;
+    }).join('');
+
+    const byDoc = {};
+    db.appts.forEach(a => {
+      if (!byDoc[a.doc]) byDoc[a.doc] = { n:0, fee:0, lab:0 };
+      byDoc[a.doc].n++; byDoc[a.doc].fee += Number(a.fee||0); byDoc[a.doc].lab += Number(a.lab||0);
+    });
+    document.getElementById('payBody').innerHTML = Object.entries(byDoc).map(([doc, v]) => {
+      const net = v.fee - v.lab;
+      return `<tr><td><strong>${doc}</strong></td><td>${v.n}</td><td>${rs(v.fee)}</td><td>${rs(v.lab)}</td><td>${rs(net)}</td><td style="color:#15803d;font-weight:800;">${rs(net*(sp/100))}</td></tr>`;
+    }).join('');
+  }
+
+  function nextTk() { db.token += 1; chime(); save(); }
+  document.getElementById('ovNext').addEventListener('click', nextTk);
+  document.getElementById('tkNext').addEventListener('click', nextTk);
+  document.getElementById('tkChime').addEventListener('click', chime);
+  document.getElementById('splitPct').addEventListener('input', e => { db.split = Number(e.target.value)||0; save(); });
+  document.getElementById('addAppt').addEventListener('click', () => {
+    const name = document.getElementById('pName').value.trim();
+    if (!name) return;
+    db.appts.unshift({ id:Date.now(), name, treat:document.getElementById('pTreat').value.trim()||'Consultation', doc:document.getElementById('pDoc').value, fee:Number(document.getElementById('pFee').value)||0, lab:Number(document.getElementById('pLab').value)||0, phone:document.getElementById('pPhone').value.trim(), status:'Waiting' });
+    document.getElementById('pName').value=''; save();
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => { db = structuredClone(SEED); save(); });
+  render();
+</script>
+</body>
+</html>
