@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>APT Leicester Ltd — Mobile-Ready AS9100D Turned Parts RFQ Concept</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --ink:#0f172a; --muted:#475569; --accent:#1d4ed8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  .poc { background:#fef3c7; color:#78350f; border-bottom:1px solid #fde68a; padding:7px 20px; font-size:.8rem; font-weight:700; text-align:center; }
+  .bar { background:#0f172a; color:#fff; padding:10px 20px; font-size:.85rem; }
+  .bar-in { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#93c5fd; text-decoration:none; font-weight:700; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+  .tag { display:inline-block; padding:4px 10px; border-radius:4px; background:#dbeafe; color:var(--accent); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; }
+  h1 { font-size:clamp(1.75rem,3.8vw,2.4rem); line-height:1.12; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:680px; margin-bottom:24px; }
+  .rfq { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--accent); border-radius:10px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:.82rem; font-weight:700; color:#334155; }
+  input, select { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:.92rem; background:#fff; }
+  .summary { grid-column:1 / -1; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:12px 14px; font-size:.85rem; color:#1e3a8a; }
+  .actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; padding-top:6px; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:12px 20px; border-radius:6px; font-weight:700; cursor:pointer; text-decoration:none; font-size:.9rem; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid var(--border); padding:11px 18px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+</style>
+</head>
+<body>
+  <div class="poc">Rough Working Proof-of-Concept Prototype (Not Final Design — Built for APT Leicester Ltd)</div>
+  <div class="bar"><div class="bar-in"><span>APT Leicester Ltd &bull; AS9100D &amp; ISO 9001 &bull; Groby, Leicester LE6 0GL</span><div><a href="tel:+441162870051">0116 287 0051</a> &nbsp;|&nbsp; <a href="mailto:sales@aptleicester.co.uk">sales@aptleicester.co.uk</a></div></div></div>
+  <main class="wrap">
+    <div class="tag">Mobile-Responsive Aerospace CNC RFQ</div>
+    <h1>Instant Turned &amp; Milled Parts Quote Intake</h1>
+    <p class="sub">Fixes horizontal mobile clipping, `jQuery is not defined` script errors, and overlapping cookie overlays — letting UK buyers spec bar/billet size, alloy, finish, and batch qty in 20 seconds.</p>
+    <section class="rfq">
+      <label>Part Type / Capacity
+        <select id="type">
+          <option>CNC Turned Bar Parts (0.5mm – 65mm)</option>
+          <option>CNC Billet Turned Parts (up to 300mm)</option>
+          <option>Micro Turned Components</option>
+          <option>Precision CNC Milling</option>
+        </select>
+      </label>
+      <label>Material
+        <select id="mat"><option>Stainless Steel 303 / 316</option><option>Brass CZ121</option><option>Aluminium 6082 / 7075</option><option>Engineering Plastic / Special Alloy</option></select>
+      </label>
+      <label>Surface Finish
+        <select id="fin"><option>As Machined</option><option>Anodising / Plating</option><option>Heat Treatment / Polishing</option></select>
+      </label>
+      <label>Batch Quantity
+        <input id="qty" value="500 off (Repeat Batch)" />
+      </label>
+      <div id="sum" class="summary"></div>
+      <div class="actions">
+        <a id="mailBtn" class="btn" href="#">Send Spec to sales@aptleicester.co.uk</a>
+        <a class="btn-sec" href="tel:+441162870051">Call 0116 287 0051</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const els = ['type','mat','fin','qty'].map(id => document.getElementById(id));
+    function sync() {
+      document.getElementById('sum').textContent = `AS9100D Routing Preview: ${els[0].value} • ${els[1].value} • ${els[2].value} • Qty: ${els[3].value}`;
+      const body = `APT Leicester RFQ\nProcess: ${els[0].value}\nMaterial: ${els[1].value}\nFinish: ${els[2].value}\nQuantity: ${els[3].value}\n\nAttach STEP/PDF drawings before sending:`;
+      document.getElementById('mailBtn').href = `mailto:sales@aptleicester.co.uk?subject=${encodeURIComponent('RFQ: ' + els[0].value)}&body=${encodeURIComponent(body)}`;
+    }
+    els.forEach(e => e.addEventListener('input', sync));
+    sync();
+  </script>
+</body>
+</html>

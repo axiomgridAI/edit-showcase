@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Beta Customs Broker (Toronto) — Import/Export Clearance &amp; PARS Concept</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --border:#cbd5e1; --ink:#0f172a; --muted:#475569; --accent:#0f4c81; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.55; }
+  .poc { background:#fef3c7; color:#78350f; border-bottom:1px solid #fde68a; padding:7px 20px; font-size:.8rem; font-weight:700; text-align:center; }
+  .bar { background:var(--accent); color:#fff; padding:10px 20px; font-size:.85rem; }
+  .bar-in { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .bar a { color:#fde68a; text-decoration:none; font-weight:700; }
+  .wrap { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+  .tag { display:inline-block; padding:4px 10px; border-radius:4px; background:#dbeafe; color:var(--accent); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; margin-bottom:12px; }
+  h1 { font-size:clamp(1.75rem,3.8vw,2.4rem); line-height:1.12; margin-bottom:10px; }
+  .sub { color:var(--muted); max-width:680px; margin-bottom:24px; }
+  .rfq { background:var(--card); border:1px solid var(--border); border-top:4px solid var(--accent); border-radius:10px; padding:24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; }
+  label { display:flex; flex-direction:column; gap:5px; font-size:.82rem; font-weight:700; color:#334155; }
+  input, select { padding:10px 12px; border:1px solid var(--border); border-radius:6px; font-size:.92rem; background:#fff; }
+  .summary { grid-column:1 / -1; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:12px 14px; font-size:.85rem; color:#1e3a8a; }
+  .actions { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:12px; padding-top:6px; }
+  .btn { background:var(--accent); color:#fff; border:none; padding:12px 20px; border-radius:6px; font-weight:700; cursor:pointer; text-decoration:none; font-size:.9rem; }
+  .btn-sec { background:#f1f5f9; color:var(--ink); border:1px solid var(--border); padding:11px 18px; border-radius:6px; font-weight:700; text-decoration:none; font-size:.9rem; }
+</style>
+</head>
+<body>
+  <div class="poc">Rough Working Proof-of-Concept Prototype (Not Final Design — Built for Beta Customs Broker, Toronto)</div>
+  <div class="bar"><div class="bar-in"><span>Beta Customs Broker &bull; 8 Cumberland St, Toronto, ON</span><a href="mailto:info@betacustoms.com">info@betacustoms.com</a></div></div>
+  <main class="wrap">
+    <div class="tag">Sub-1s Clearance &amp; Trade Compliance Desk</div>
+    <h1>Instant North American Customs Clearance Quote &amp; PARS Hub</h1>
+    <p class="sub">Clean replacement for slow page loads, placeholder copy, and `"Page Coming Soon"` tracker pages — routing commercial import/export clearances, HS classification, and Canada Duty Drawbacks directly to `info@betacustoms.com`.</p>
+    <section class="rfq">
+      <label>Clearance Service
+        <select id="svc">
+          <option>Commercial Import Clearance (Canada CBSA)</option>
+          <option>US / North America Cross-Border Trucking</option>
+          <option>Ocean / Air Freight Clearance</option>
+          <option>HS Tariff Classification &amp; Advisory</option>
+          <option>Canada Duty Drawback Claim</option>
+        </select>
+      </label>
+      <label>Transport Mode
+        <select id="mode"><option>Road / LTL Truck</option><option>Ocean Container</option><option>Air Cargo</option><option>Courier / Parcel</option></select>
+      </label>
+      <label>Port of Entry / Corridor
+        <input id="port" value="Toronto / Fort Erie / Windsor" />
+      </label>
+      <label>Estimated Value (CAD)
+        <input id="val" value="$15,000 CAD" />
+      </label>
+      <div id="sum" class="summary"></div>
+      <div class="actions">
+        <a id="mailBtn" class="btn" href="#">Send Clearance Brief to info@betacustoms.com</a>
+        <a class="btn-sec" target="_blank" rel="noreferrer" href="https://app.candata.com/pars/beta">Open Live PARS Tracker →</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    const els = ['svc','mode','port','val'].map(id => document.getElementById(id));
+    function sync() {
+      document.getElementById('sum').textContent = `Clearance Brief: ${els[0].value} • ${els[1].value} • ${els[2].value} • Value: ${els[3].value}`;
+      const body = `Beta Customs Clearance Request\nService: ${els[0].value}\nMode: ${els[1].value}\nPort: ${els[2].value}\nEstimated Value: ${els[3].value}\n\nAttach commercial invoice / packing list before sending:`;
+      document.getElementById('mailBtn').href = `mailto:info@betacustoms.com?subject=${encodeURIComponent('Customs Quote: ' + els[0].value)}&body=${encodeURIComponent(body)}`;
+    }
+    els.forEach(e => e.addEventListener('input', sync));
+    sync();
+  </script>
+</body>
+</html>
