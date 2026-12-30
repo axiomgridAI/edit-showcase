@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bodhi Spa & Salon — Digital Treatment Book Preview | AxiomGrid Labs</title>
+  <link rel="stylesheet" href="book-engine.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.BOOK_CONFIG = {
+      name: 'Bodhi Spa & Salon',
+      initials: 'BS',
+      eyebrowEn: 'Grand Chennai • Spa & Salon Preview',
+      eyebrowTa: 'போதி ஸ்பா & சலோன் • முன்னோட்டம்',
+      subtitleEn: 'Ayurvedic Therapies • Massages • Salon Rituals • T. Nagar',
+      subtitleTa: 'ஆயுர்வேத சிகிச்சைகள் • மசாஜ் • சலோன் சேவைகள்',
+      locationBadge: 'Replaces static PDF brochure',
+      openLabelEn: 'Explore Treatments →',
+      openLabelTa: 'சிகிச்சைகளைக் காண →',
+      ctaLabelEn: 'Request Slot on WhatsApp →',
+      ctaLabelTa: 'WhatsApp நேரம் கேட்க →',
+      modalTitleEn: 'Your Spa Inquiry',
+      modalTitleTa: 'உங்கள் ஸ்பா தேர்வு',
+      waHeader: 'Hello Bodhi Spa team, I would like to request availability for:',
+      whatsapp: '',
+      sections: [
+        {
+          titleEn: 'Signature Body Therapies',
+          titleTa: 'சிறப்பு உடல் மசாஜ்',
+          items: [
+            { id: 't1', nameEn: 'Aromatherapy Relaxation (60 min)', nameTa: 'அரோமா மசாஜ் (60 நிமிடம்)', descEn: 'Essential oils with gentle rhythmic pressure (sample)', descTa: 'நறுமண எண்ணெய் மசாஜ்', price: 3200, tag: 'Signature' },
+            { id: 't2', nameEn: 'Deep Tissue Recovery (60 min)', nameTa: 'டீப் டிஷ்யூ மசாஜ்', descEn: 'Focused muscle relief for travel fatigue & stiffness', descTa: 'தசை வலி நிவாரண சிகிச்சை', price: 3600 },
+            { id: 't3', nameEn: 'Traditional Abhyanga (75 min)', nameTa: 'பாரம்பரிய அப்யங்கம்', descEn: 'Warm herbal oil full-body Ayurvedic therapy', descTa: 'வெதுவெதுப்பான மூலிகை எண்ணெய் சிகிச்சை', price: 3900 },
+          ]
+        },
+        {
+          titleEn: 'Luxury Facials & Scrubs',
+          titleTa: 'முகப் பொலிவு & பாடி ஸ்க்ரப்',
+          items: [
+            { id: 'f1', nameEn: '24K Radiance Facial', nameTa: '24K ரேடியன்ஸ் ஃபேஷியல்', descEn: 'Luminous hydration treatment for special occasions', descTa: 'சிறப்பு முகப் பொலிவு சிகிச்சை', price: 4200, tag: 'Popular' },
+            { id: 'f2', nameEn: 'Coffee & Walnut Body Polish', nameTa: 'பாடி பாலிஷ் ஸ்க்ரப்', descEn: 'Full-body exfoliation leaving skin smooth & refreshed', descTa: 'உடல் பளபளப்பு சிகிச்சை', price: 2800 },
+            { id: 'f3', nameEn: 'Express Foot Reflexology (30 min)', nameTa: 'பாத மசாஜ் (30 நிமிடம்)', descEn: 'Quick stress relief focusing on pressure points', descTa: 'விரைவான பாத ஓய்வு மசாஜ்', price: 1400 },
+          ]
+        },
+        {
+          titleEn: 'Salon & Couple Suites',
+          titleTa: 'சலோன் & ஜோடி தொகுப்புகள்',
+          items: [
+            { id: 'c1', nameEn: 'Couple Serenity Ritual (90 min)', nameTa: 'ஜோடி ஓய்வு தொகுப்பு', descEn: 'Private suite, aromatic bath & synchronized massage', descTa: 'தனிப்பட்ட அறையில் 90 நிமிட ஓய்வு', price: 8500, tag: 'Couple' },
+            { id: 'c2', nameEn: 'Executive Grooming Combo', nameTa: 'கூட்டமைப்பு அலங்காரம்', descEn: 'Haircut, beard sculpting, head massage & cleanup', descTa: 'ஹேர்கட், தலை மசாஜ் & க்ளீன்அப்', price: 2400 },
+          ]
+        }
+      ],
+      infoTitleEn: 'Spa Etiquette & Contact',
+      infoTitleTa: 'தொடர்பு & விவரங்கள்',
+      infoBlocks: [
+        { labelEn: 'Address', labelTa: 'முகவரி', value: '120, Sir Thyagaraya Road, T. Nagar, Chennai' },
+        { labelEn: 'Reservation Email', labelTa: 'மின்னஞ்சல்', value: 'bodhispa@grtgrand.com' },
+        { labelEn: 'Timings', labelTa: 'நேரம்', value: 'Daily • 8:00 AM – 10:00 PM (Sample Preview)' },
+        { labelEn: 'Guest Advantage', labelTa: 'சிறப்பு', value: 'Scan one tabletop QR code from any room or lounge — no heavy PDF download.' },
+      ]
+    };
+  </script>
+  <script src="book-engine.js"></script>
+</body>
+</html>

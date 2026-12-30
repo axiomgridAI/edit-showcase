@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YLG Salon Chennai — Interactive Digital Service Book Preview | AxiomGrid Labs</title>
+  <link rel="stylesheet" href="book-engine.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.BOOK_CONFIG = {
+      name: 'YLG Salon Chennai',
+      initials: 'YL',
+      eyebrowEn: 'Digital Service Book • Preview',
+      eyebrowTa: 'டிஜிட்டல் சேவை புத்தகம் • முன்னோட்டம்',
+      subtitleEn: 'Hair • Skin • Bridal Packages • Adyar, Anna Nagar & Porur',
+      subtitleTa: 'முடி • சருமம் • மணப்பெண் அலங்காரம் • சென்னை கிளைகள்',
+      locationBadge: 'Concept replacing 18-page PDF',
+      openLabelEn: 'Open Service Book →',
+      openLabelTa: 'புத்தகத்தைத் திற →',
+      ctaLabelEn: 'Book on WhatsApp →',
+      ctaLabelTa: 'WhatsApp முன்பதிவு →',
+      modalTitleEn: 'Your Booking Request',
+      modalTitleTa: 'உங்கள் முன்பதிவு விவரம்',
+      waHeader: 'Hi YLG Chennai, I would like to book the following services:',
+      whatsapp: '919150455822',
+      sections: [
+        {
+          titleEn: 'Hair Styling & Care',
+          titleTa: 'முடி அலங்காரம் & பராமரிப்பு',
+          items: [
+            { id: 'h1', nameEn: 'Precision Haircut & Blowdry', nameTa: 'ஹேர்கட் & ப்ளோட்ரை', descEn: 'Consultation, wash, cut & styling finish (sample)', descTa: 'ஆலோசனை, வாஷ் மற்றும் ஸ்டைலிங்', price: 850, tag: 'Popular' },
+            { id: 'h2', nameEn: 'Global Hair Colour', nameTa: 'முழு முடி கலர்', descEn: 'Ammonia-free uniform shade with conditioning mask', descTa: 'அம்மோனியா இல்லாத கலர் சிகிச்சை', price: 3800 },
+            { id: 'h3', nameEn: 'Keratin Smooth Ritual', nameTa: 'கெரட்டின் சிகிச்சை', descEn: 'Frizz-control smoothing treatment (shoulder length+)', descTa: 'முடியை மென்மையாக்கும் சிகிச்சை', price: 5500 },
+            { id: 'h4', nameEn: 'Deep Nourishing Hair Spa', nameTa: 'ஹேர் ஸ்பா', descEn: 'Scalp massage, steam & hydration ampoule', descTa: 'தலைமுடி ஈரப்பதம் & மசாஜ்', price: 1400 },
+          ]
+        },
+        {
+          titleEn: 'Skin, Glow & Spa',
+          titleTa: 'சருமம் & முகப் பொலிவு',
+          items: [
+            { id: 's1', nameEn: 'Brightening Vitamin C Facial', nameTa: 'வைட்டமின் C ஃபேஷியல்', descEn: '60-minute radiance facial for dull skin (sample)', descTa: '60 நிமிட முகப் பொலிவு சிகிச்சை', price: 2200, tag: 'Best Seller' },
+            { id: 's2', nameEn: 'De-Tan Face & Neck Pack', nameTa: 'டீ-டான் பேக்', descEn: 'Gentle sun-tan removal & cooling mask', descTa: 'வெயில் கருமையை நீக்கும் சிகிச்சை', price: 950 },
+            { id: 's3', nameEn: 'Luxury Pedicure & Manicure', nameTa: 'பெடிக்யூர் & மேனிக்யூர்', descEn: 'Exfoliation, nail shaping & relaxing foot massage', descTa: 'கை கால் பராமரிப்பு & மசாஜ்', price: 1650 },
+            { id: 's4', nameEn: 'Express Threading & Brow Shape', nameTa: 'புருவ வடிவமைப்பு', descEn: 'Clean shaping & soothing gel finish', descTa: 'மென்மையான வடிவமைப்பு', price: 180 },
+          ]
+        },
+        {
+          titleEn: 'Bridal & Combo Packages',
+          titleTa: 'மணப்பெண் & காம்போ தொகுப்புகள்',
+          items: [
+            { id: 'b1', nameEn: 'Pre-Bridal Glow Package', nameTa: 'திருமணத்திற்கு முன் பொலிவு', descEn: 'Facial, body polish, hair spa & manicure-pedicure', descTa: 'ஃபேஷியல், பாடி பாலிஷ் & ஹேர் ஸ்பா', price: 8999, tag: 'Save 20%' },
+            { id: 'b2', nameEn: 'HD Bridal Makeup & Saree Draping', nameTa: 'HD மணப்பெண் மேக்கப்', descEn: 'Trial look, HD base, hairstyle & draping', descTa: 'முழு அலங்காரம் & புடவை கட்டுதல்', price: 14500 },
+            { id: 'b3', nameEn: 'Weekend Refresh Combo', nameTa: 'வார இறுதி காம்போ', descEn: 'Haircut + Hair Spa + De-Tan in one visit', descTa: 'ஹேர்கட் + ஹேர் ஸ்பா + டீ-டான்', price: 2499 },
+          ]
+        }
+      ],
+      infoTitleEn: 'Outlets & Hours',
+      infoTitleTa: 'கிளைகள் & நேரம்',
+      infoBlocks: [
+        { labelEn: 'Locations', labelTa: 'கிளைகள்', value: 'Adyar • Anna Nagar • Porur, Chennai' },
+        { labelEn: 'Timings', labelTa: 'நேரம்', value: 'Open Daily • 9:30 AM – 9:00 PM' },
+        { labelEn: 'WhatsApp Desk', labelTa: 'WhatsApp முன்பதிவு', value: '+91 91504 55822 (Sample Preview)' },
+        { labelEn: 'Why This Beats a PDF', labelTa: 'PDF-ஐ விட சிறந்தது ஏன்', value: 'Zero pinch-zoom • Instant price updates without re-sending PDFs • One permanent QR code for all counters.' },
+      ]
+    };
+  </script>
+  <script src="book-engine.js"></script>
+</body>
+</html>

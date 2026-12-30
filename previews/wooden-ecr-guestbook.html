@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wooden ECR Sea Resort — In-Room QR Guest Book Preview | AxiomGrid Labs</title>
+  <link rel="stylesheet" href="book-engine.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.BOOK_CONFIG = {
+      name: 'Wooden ECR Sea Resort',
+      initials: 'WE',
+      eyebrowEn: 'In-Room QR Guest Book • Preview',
+      eyebrowTa: 'அறை QR விருந்தினர் புத்தகம்',
+      subtitleEn: 'Wi-Fi • In-Room Dining • Guest Requests • Alapakkam, ECR',
+      subtitleTa: 'வை-ஃபை • அறை உணவு • வரவேற்பு உதவிகள்',
+      locationBadge: 'Room 204 • Table Tent Preview',
+      openLabelEn: 'Open Guest Guide →',
+      openLabelTa: 'வழிகாட்டியைத் திற →',
+      ctaLabelEn: 'Send Request on WhatsApp →',
+      ctaLabelTa: 'WhatsApp-ல் அனுப்பு →',
+      modalTitleEn: 'Room Request Summary',
+      modalTitleTa: 'அறை சேவை கோரிக்கை',
+      waHeader: 'Hi Wooden ECR front desk, request from Room 204:',
+      whatsapp: '',
+      addLabel: '+ Request',
+      addLabelTa: '+ கேள்',
+      freeLabel: 'Complimentary',
+      sections: [
+        {
+          titleEn: 'In-Room Dining & Snacks',
+          titleTa: 'அறை உணவு & சிற்றுண்டி',
+          items: [
+            { id: 'd1', nameEn: 'South Indian Breakfast Set', nameTa: 'தென்னிந்திய காலை உணவு', descEn: 'Idli, Pongal, Mini Dosa, Sambar, Chutneys & Coffee (sample)', descTa: 'இட்லி, பொங்கல், மினி தோசை & காபி', price: 320, tag: '8–10 AM' },
+            { id: 'd2', nameEn: 'Coastal Fish Fry Platter', nameTa: 'கடலோர மீன் வறுவல்', descEn: 'Fresh catch marinated in coastal masala', descTa: 'புதிய மசாலா மீன் வறுவல்', price: 540, tag: 'Chef Special' },
+            { id: 'd3', nameEn: 'Filter Coffee / Masala Chai', nameTa: 'பில்டர் காபி / மசாலா டீ', descEn: 'Served hot to your villa or balcony', descTa: 'சூடாக அறைக்கே வழங்கப்படும்', price: 110 },
+            { id: 'd4', nameEn: 'Fresh Tender Coconut', nameTa: 'இளநீர்', descEn: 'Chilled beachside refreshment', descTa: 'குளிர்ச்சியான இளநீர்', price: 90 },
+          ]
+        },
+        {
+          titleEn: 'Quick Guest Requests',
+          titleTa: 'விரைவான அறை உதவிகள்',
+          items: [
+            { id: 'r1', nameEn: 'Extra Towels / Toiletries', nameTa: 'கூடுதல் துண்டுகள்', descEn: 'Delivered to Room 204 within 10 minutes', descTa: '10 நிமிடத்தில் அறைக்கு வழங்கப்படும்', price: 0 },
+            { id: 'r2', nameEn: 'Room Housekeeping / Cleaning', nameTa: 'அறை சுத்தம் செய்தல்', descEn: 'Tap to request fresh linen & tidy-up', descTa: 'அறையை சுத்தம் செய்ய', price: 0 },
+            { id: 'r3', nameEn: 'Late Check-Out Inquiry', nameTa: 'தாமதமான வெளியேறுதல்', descEn: 'Subject to next-day room availability', descTa: 'அறை கிடைக்கும் நிலைக்கு ஏற்ப', price: 0 },
+          ]
+        }
+      ],
+      infoTitleEn: 'Resort Info & Wi-Fi',
+      infoTitleTa: 'வை-ஃபை & விவரங்கள்',
+      infoBlocks: [
+        { labelEn: 'Guest Wi-Fi', labelTa: 'விருந்தினர் வை-ஃபை', value: 'Network: WoodenECR_Guest • Ask front desk for password' },
+        { labelEn: 'Check-In / Check-Out', labelTa: 'நேரம்', value: 'Check-In: 2:00 PM • Check-Out: 11:00 AM' },
+        { labelEn: 'Contact', labelTa: 'தொடர்பு', value: 'booking@woodenresort.com • Alapakkam, ECR' },
+        { labelEn: 'Loved Your Stay?', labelTa: 'உங்கள் கருத்து', value: 'Includes a 1-tap Google Review button right on this back page.' },
+      ]
+    };
+  </script>
+  <script src="book-engine.js"></script>
+</body>
+</html>
