@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Huckleberry — Custom Cake Pre-Order Book Preview | AxiomGrid Labs</title>
+  <link rel="stylesheet" href="book-engine.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.BOOK_CONFIG = {
+      name: 'Your Huckleberry',
+      initials: 'YH',
+      eyebrowEn: 'Eggless Cake & Bakery Book • Preview',
+      eyebrowTa: 'கேக் & பேக்கரி புத்தகம் • முன்னோட்டம்',
+      subtitleEn: '100% Pure Veg / Eggless Cakes • Cheesecakes • Nungambakkam, Chennai',
+      subtitleTa: '100% சைவ கேக் & சீஸ்கேக் • நுங்கம்பாக்கம், சென்னை',
+      locationBadge: 'Instagram Bio Pre-Order Preview',
+      openLabelEn: 'Browse Cakes →',
+      openLabelTa: 'கேக் பட்டியலைத் திற →',
+      ctaLabelEn: 'Send Pre-Order on WhatsApp →',
+      ctaLabelTa: 'WhatsApp ஆர்டர் →',
+      modalTitleEn: 'Your Cake Pre-Order',
+      modalTitleTa: 'உங்கள் கேக் ஆர்டர்',
+      waHeader: 'Hi Your Huckleberry team, I would like to pre-order:',
+      whatsapp: '',
+      addLabel: '+ Add',
+      sections: [
+        {
+          titleEn: 'Celebration Cakes (Eggless)',
+          titleTa: 'கொண்டாட்ட கேக்குகள்',
+          items: [
+            { id: 'c1', nameEn: 'Belgian Dark Chocolate Truffle (1 kg)', nameTa: 'சாக்லேட் ட்ரஃபிள் (1 கி.கி)', descEn: 'Rich ganache layers, pure veg eggless sponge (sample)', descTa: 'அசல் சாக்லேட் அடுக்கு கேக்', price: 1650, tag: 'Popular' },
+            { id: 'c2', nameEn: 'Biscoff Cream Cheese Cake (500 g)', nameTa: 'பிஸ்காஃப் சீஸ்கேக்', descEn: 'Baked cheesecake finished with caramel biscuit crumb', descTa: 'சுவையான சீஸ்கேக் வகை', price: 1250, tag: 'Best Seller' },
+            { id: 'c3', nameEn: 'Fresh Mango / Berry Gateau (1 kg)', nameTa: 'பழக்கேக் (1 கி.கி)', descEn: 'Seasonal fruit compote with light whipped cream', descTa: 'புதிய பழங்கள் நிறைந்த கேக்', price: 1550 },
+          ]
+        },
+        {
+          titleEn: 'Gift Boxes & Party Combos',
+          titleTa: 'பரிசுப் பெட்டிகள் & காம்போ',
+          items: [
+            { id: 'b1', nameEn: 'Assorted Cupcake Box (6 pcs)', nameTa: 'கப்கேக் பெட்டி (6)', descEn: 'Chocolate, Vanilla Bean, Red Velvet & Butterscotch', descTa: 'பல சுவை கப்கேக் தொகுப்பு', price: 680 },
+            { id: 'b2', nameEn: 'Brownie Celebration Hamper', nameTa: 'பிரவுனி பரிசுப் பெட்டி', descEn: 'Fudgy eggless brownies, cookies & gift ribbon', descTa: 'பரிசுக்கு ஏற்ற இனிப்புப் பெட்டி', price: 950, tag: 'Gift' },
+            { id: 'b3', nameEn: 'Custom Theme Cake Consultation', nameTa: 'சிறப்பு தீம் கேக்', descEn: 'Share your occasion, weight & reference photo on WhatsApp', descTa: 'உங்கள் விருப்பப்படி வடிவமைக்க', price: 0 },
+          ]
+        }
+      ],
+      infoTitleEn: 'Orders & Pickup',
+      infoTitleTa: 'ஆர்டர் விவரங்கள்',
+      infoBlocks: [
+        { labelEn: 'Location', labelTa: 'முகவரி', value: 'Nungambakkam, Chennai (Sample Preview)' },
+        { labelEn: 'Email', labelTa: 'மின்னஞ்சல்', value: 'orders@yourhuckleberry.in' },
+        { labelEn: 'Lead Time', labelTa: 'முன்பதிவு நேரம்', value: 'Same-day select bakes • 24–48 hrs for custom theme cakes' },
+        { labelEn: 'Zero Commission', labelTa: 'நேரடி ஆர்டர்', value: 'Customers browse cleanly from your Instagram bio and send a neat WhatsApp order with totals.' },
+      ]
+    };
+  </script>
+  <script src="book-engine.js"></script>
+</body>
+</html>

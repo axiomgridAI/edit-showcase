@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Bull Boutique Hotel — In-Room QR Guest Book Preview | AxiomGrid Labs</title>
+  <link rel="stylesheet" href="book-engine.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    window.BOOK_CONFIG = {
+      name: 'The Bull Boutique Hotel',
+      initials: 'TB',
+      eyebrowEn: 'Heritage Town • Room QR Guide',
+      eyebrowTa: 'அறை QR விருந்தினர் வழிகாட்டி',
+      subtitleEn: 'Wi-Fi • Dining • Local Tips • Pondicherry',
+      subtitleTa: 'வை-ஃபை • உணவு • புதுச்சேரி தகவல்கள்',
+      locationBadge: 'Room 102 • Sample QR Tent',
+      openLabelEn: 'Open Guest Book →',
+      openLabelTa: 'புத்தகத்தைத் திற →',
+      ctaLabelEn: 'Send Request on WhatsApp →',
+      ctaLabelTa: 'WhatsApp-ல் அனுப்பு →',
+      modalTitleEn: 'Front Desk Request',
+      modalTitleTa: 'வரவேற்பு கோரிக்கை',
+      waHeader: 'Hello The Bull Boutique Hotel desk, request from Room 102:',
+      whatsapp: '',
+      addLabel: '+ Request',
+      freeLabel: 'Complimentary',
+      sections: [
+        {
+          titleEn: 'In-Room Dining & Drinks',
+          titleTa: 'அறை உணவு & பானங்கள்',
+          items: [
+            { id: 'b1', nameEn: 'Continental Breakfast Tray', nameTa: 'காலை உணவு தொகுப்பு', descEn: 'Fresh bread, eggs/veg option, juice & coffee (sample)', descTa: 'ரொட்டி, பழச்சாறு & காபி', price: 380, tag: '7:30–10 AM' },
+            { id: 'b2', nameEn: 'Pondicherry Coastal Masala Lunch', nameTa: 'புதுச்சேரி மதிய உணவு', descEn: 'Freshly prepared local flavours served in-room', descTa: 'பாரம்பரிய புதுச்சேரி உணவு', price: 490 },
+            { id: 'b3', nameEn: 'Filter Coffee / Masala Tea', nameTa: 'பில்டர் காபி / டீ', descEn: 'Served hot to your room', descTa: 'சூடாக வழங்கப்படும்', price: 95 },
+          ]
+        },
+        {
+          titleEn: 'Concierge & Room Help',
+          titleTa: 'அறை உதவிகள்',
+          items: [
+            { id: 'h1', nameEn: 'Fresh Towels / Water Bottle', nameTa: 'கூடுதல் துண்டு / தண்ணீர்', descEn: 'Quick drop-off to your room', descTa: 'விரைவாக வழங்கப்படும்', price: 0 },
+            { id: 'h2', nameEn: 'Two-Wheeler / Cab Rental Info', nameTa: 'வாகன வாடகை உதவி', descEn: 'Explore White Town & Serenity Beach easily', descTa: 'புதுச்சேரி சுற்றிப் பார்க்க', price: 0 },
+            { id: 'h3', nameEn: 'Room Cleaning Request', nameTa: 'அறை சுத்தம் செய்தல்', descEn: 'Preferred timing confirmed on WhatsApp', descTa: 'உங்கள் விருப்ப நேரத்தில்', price: 0 },
+          ]
+        }
+      ],
+      infoTitleEn: 'Hotel Info & Review',
+      infoTitleTa: 'தகவல் & கருத்து',
+      infoBlocks: [
+        { labelEn: 'Address', labelTa: 'முகவரி', value: 'Heritage Town, Pondicherry (Sample Preview)' },
+        { labelEn: 'Reservations', labelTa: 'முன்பதிவு', value: 'reservations@thebullhotels.com' },
+        { labelEn: 'Check-Out', labelTa: 'வெளியேறுதல்', value: 'Check-In: 12:00 PM • Check-Out: 11:00 AM' },
+        { labelEn: 'Review Boost', labelTa: 'மதிப்புரை', value: 'Includes a direct 1-tap Google Review link on the back page for happy guests.' },
+      ]
+    };
+  </script>
+  <script src="book-engine.js"></script>
+</body>
+</html>
